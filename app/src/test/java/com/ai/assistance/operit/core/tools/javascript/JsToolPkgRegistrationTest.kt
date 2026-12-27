@@ -59,8 +59,10 @@ class JsToolPkgRegistrationTest {
 
         assertTrue(bridge.contains("toolPkgApi.namespace('ToolPkg'"))
         assertTrue(bridge.contains("toolPkgApi.method().since("))
-        assertTrue(bridge.contains("ToolPkg.registerChatMessageMenuItem"))
-        assertTrue(bridge.contains("ToolPkg.registerChatRuntimeHook"))
+        assertTrue(bridge.contains("registerChatMessageMenuItem: toolPkgApi.method().since("))
+        assertTrue(bridge.contains("'registerToolPkgChatMessageMenuItem'"))
+        assertTrue(bridge.contains("registerChatRuntimeHook: toolPkgApi.method().since("))
+        assertTrue(bridge.contains("'registerToolPkgChatRuntimeHook'"))
         assertFalse(bridge.contains("requiredApi"))
         assertFalse(bridge.contains("requiredFeature"))
         assertFalse(bridge.contains("registrationBindings"))

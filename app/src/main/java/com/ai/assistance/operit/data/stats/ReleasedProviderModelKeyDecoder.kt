@@ -1,6 +1,7 @@
 package com.ai.assistance.operit.data.stats
 
 import com.ai.assistance.operit.data.model.ApiProviderType
+import com.ai.assistance.operit.data.model.FunctionType
 
 internal data class ReleasedProviderModelKey(
     val storedProviderModel: String,
@@ -28,6 +29,12 @@ internal object ReleasedProviderModelKeyDecoder {
         }
         val known = aliases.keys.sortedByDescending(String::length)
             .firstOrNull { encoded == it || encoded.startsWith("${it}_") }
+        // Old function-scoped counters (including the removed FILE_BINDING
+        // function) have no provider/model identity. Do not split their names
+        // at an underscore and accidentally attribute usage to an invented provider.
+        require(known != null || (encoded != "FILE_BINDING" && FunctionType.entries.none { it.name == encoded })) {
+            "legacy function key does not contain a provider and model: $encoded"
+        }
         val separator = known?.length ?: encoded.indexOf('_')
         require(separator > 0 && separator < encoded.lastIndex) {
             "released token key does not contain a provider and model: $encoded"

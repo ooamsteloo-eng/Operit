@@ -227,7 +227,7 @@ jobs:
           esac
           chmod +x ./gradlew
           if [[ "$GITHUB_REF" == refs/heads/feat/russian-localization ]]; then
-            ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --no-daemon --max-workers=2
+            ./gradlew :app:assembleDebug --no-daemon --max-workers=2
             mapfile -t apks < <(find app/build/outputs/apk/debug -name '*.apk')
             (( ${#apks[@]} > 0 ))
             for apk in "${apks[@]}"; do
@@ -261,7 +261,7 @@ jobs:
           retention-days: 14
 
       # Personal test delivery only: the public runner never uploads a readable APK.
-      - name: Encrypt validated debug APK for private testing
+      - name: Encrypt signed debug APK for private testing (validation pending)
         if: success() && github.ref == 'refs/heads/feat/russian-localization' && github.repository == 'ooamsteloo-eng/Operit'
         shell: bash
         run: |
@@ -278,7 +278,7 @@ jobs:
               --output "private-debug-output/$(basename "$apk").gpg" --encrypt "$apk"
           done
 
-      - name: Upload encrypted personal test APK
+      - name: Upload encrypted personal test APK (validation pending)
         if: success() && github.ref == 'refs/heads/feat/russian-localization' && github.repository == 'ooamsteloo-eng/Operit'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
@@ -286,3 +286,23 @@ jobs:
           path: private-debug-output/*.gpg
           if-no-files-found: error
           retention-days: 3
+
+      - name: Run full unit and lint checks
+        if: github.ref == 'refs/heads/feat/russian-localization'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/operit-test-logging.gradle" <<'GRADLE'
+          allprojects {
+              tasks.withType(Test).configureEach {
+                  testLogging {
+                      events "failed", "skipped"
+                      exceptionFormat "full"
+                      showExceptions true
+                      showCauses true
+                      showStackTraces true
+                  }
+              }
+          }
+          GRADLE
+          ./gradlew :app:testDebugUnitTest :app:lintDebug --continue --no-daemon --max-workers=2 --init-script "$RUNNER_TEMP/operit-test-logging.gradle"
