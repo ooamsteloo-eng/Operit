@@ -96,7 +96,7 @@ fun ExternalHttpChatSettingsScreen(onBackPressed: () -> Unit) {
     val webApiBaseUrl = "$sampleBaseUrl/api/"
     val a2aAgentCardUrl = "$sampleBaseUrl/.well-known/agent-card.json"
     val a2aJsonRpcUrl = "$sampleBaseUrl/a2a"
-    val exampleGreeting = context.getString(R.string.operit_extra_hello)
+    val exampleGreeting = stringResource(R.string.operit_extra_hello)
     val syncCurl = remember(sampleBaseUrl, curlToken, exampleGreeting) {
         """
 curl -X POST "$sampleBaseUrl/api/external-chat" \
