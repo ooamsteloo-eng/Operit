@@ -1,3 +1,4 @@
+import { isRussian, tr } from '../../../../locale';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { WebChatMessage, WebChatMessageLocatorPreview } from '../util/chatTypes';
 import { ChevronDownIcon, StarFilledIcon, StarOutlineIcon } from '../util/chatIcons';
@@ -14,7 +15,7 @@ interface ChatMessageLocatorEntry {
 
 const LOCATOR_PREVIEW_CHAR_COUNT = 48;
 const LOCATOR_HIDE_DELAY_MS = 650;
-const HIDDEN_PLACEHOLDER_TEXT = '自动触发用户消息（内容已隐藏）';
+const HIDDEN_PLACEHOLDER_TEXT = tr("自动触发用户消息（内容已隐藏）");
 
 function resolveCenteredMessageIndex(
   scrollElement: HTMLDivElement | null,
@@ -125,22 +126,22 @@ function buildMessagePreview(
 
 function senderLabel(sender: string) {
   if (sender === 'user') {
-    return '用户';
+    return tr("用户");
   }
   if (sender === 'assistant') {
     return 'AI';
   }
   if (sender === 'summary') {
-    return '总结';
+    return tr("总结");
   }
   if (sender === 'system') {
-    return '系统';
+    return tr("系统");
   }
   if (sender === 'think') {
-    return '思考';
+    return tr("思考");
   }
 
-  return '其他';
+  return tr("其他");
 }
 
 function ChatMessageLocatorDialog({
@@ -215,7 +216,7 @@ function ChatMessageLocatorDialog({
         })
         .catch((error: unknown) => {
           if (!cancelled) {
-            console.error('搜索消息定位列表失败', error);
+            console.error(tr("搜索消息定位列表失败"), error);
             setSearchEntries([]);
             setSearchLoadFailed(true);
           }
@@ -296,11 +297,11 @@ function ChatMessageLocatorDialog({
         <div className="chat-message-locator-content">
           <div className="chat-message-locator-header">
             <div className="chat-message-locator-header-copy">
-              <strong>跳转到消息</strong>
-              <span>{`当前定位：第 ${Math.max(currentMessageIndex + 1, 0)} / ${locatorEntries.length} 条`}</span>
+              <strong>{tr("跳转到消息")}</strong>
+              <span>{(isRussian ? `Сообщение ${Math.max(currentMessageIndex + 1, 0)} из ${locatorEntries.length}` : `当前定位：第 ${Math.max(currentMessageIndex + 1, 0)} / ${locatorEntries.length} 条`)}</span>
             </div>
             <button className="chat-message-locator-close" onClick={onDismiss} type="button">
-              关闭
+              {tr("关闭")}
             </button>
           </div>
 
@@ -313,13 +314,13 @@ function ChatMessageLocatorDialog({
                   searchFocused || searchQuery.length > 0 ? 'is-floating' : ''
                 }`}
               >
-                搜索消息
+                {tr("搜索消息")}
               </span>
               <input
                 onChange={(event) => setSearchQuery(event.target.value)}
                 onBlur={() => setSearchFocused(false)}
                 onFocus={() => setSearchFocused(true)}
-                placeholder={searchFocused ? '输入消息内容关键词' : ''}
+                placeholder={searchFocused ? tr("输入消息内容关键词") : ''}
                 value={searchQuery}
               />
             </label>
@@ -334,17 +335,17 @@ function ChatMessageLocatorDialog({
           </div>
 
           {normalizedSearchQuery.length === 0 && !favoritesOnly ? (
-            <div className="chat-message-locator-hint">点击任意一条消息即可快速跳转</div>
+            <div className="chat-message-locator-hint">{tr("点击任意一条消息即可快速跳转")}</div>
           ) : filteredEntries.length > 0 ? (
-            <div className="chat-message-locator-hint">{`找到 ${filteredEntries.length} 条结果，点击即可跳转`}</div>
+            <div className="chat-message-locator-hint">{(isRussian ? `Найдено: ${filteredEntries.length}. Нажмите на результат для перехода.` : `找到 ${filteredEntries.length} 条结果，点击即可跳转`)}</div>
           ) : null}
 
           {combinedLoading ? (
-            <div className="chat-message-locator-empty">正在加载...</div>
+            <div className="chat-message-locator-empty">{tr("正在加载...")}</div>
           ) : combinedLoadFailed ? (
-            <div className="chat-message-locator-empty">加载失败: 跳转到消息</div>
+            <div className="chat-message-locator-empty">{tr("加载失败: 跳转到消息")}</div>
           ) : filteredEntries.length === 0 ? (
-            <div className="chat-message-locator-empty">没有找到匹配的消息</div>
+            <div className="chat-message-locator-empty">{tr("没有找到匹配的消息")}</div>
           ) : (
             <div className="chat-message-locator-list" ref={listRef}>
               {filteredEntries.map((entry, visibleIndex) => {
@@ -370,7 +371,7 @@ function ChatMessageLocatorDialog({
                       <div className="chat-message-locator-index-top">
                         <strong>{entry.index + 1}</strong>
                         <button
-                          aria-label={isFavorite ? '取消收藏消息' : '收藏消息'}
+                          aria-label={isFavorite ? tr("取消收藏消息") : tr("收藏消息")}
                           className="chat-message-locator-favorite-toggle"
                           onClick={(event) => {
                             event.preventDefault();
@@ -678,7 +679,7 @@ export function ChatScrollNavigator({
       })
       .catch((error) => {
         if (!cancelled) {
-          console.error('加载消息定位列表失败', error);
+          console.error(tr("加载消息定位列表失败"), error);
           setLocatorEntries([]);
           setLocatorLoadFailed(true);
         }
@@ -716,7 +717,7 @@ export function ChatScrollNavigator({
       {shouldShowNavigatorControl ? (
         <div className="chat-scroll-navigator-chip">
           <button
-            aria-label="跳转到消息"
+            aria-label={tr("跳转到消息")}
             className="chat-scroll-navigator-locator-button"
             onClick={() => {
               setShowLocatorDialog(true);
@@ -738,7 +739,7 @@ export function ChatScrollNavigator({
             <span className="chat-scroll-navigator-arrow" />
           </button>
           <button
-            aria-label="滚动到底部"
+            aria-label={tr("滚动到底部")}
             className="chat-scroll-navigator-bottom-button"
             onClick={() => {
               if (hasNewerDisplayHistory && onRequestLatestMessages) {

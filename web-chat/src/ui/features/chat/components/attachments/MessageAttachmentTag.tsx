@@ -1,3 +1,4 @@
+import { tr } from '../../../../../locale';
 import type { CSSProperties } from 'react';
 import {
   AudioAttachmentIcon,
@@ -53,10 +54,10 @@ function toRgba(color: string | null | undefined, alpha: number) {
 
 function attachmentDisplayLabel(attachment: WebMessageAttachment) {
   if (attachment.mime_type === 'text/json' && attachment.file_name === 'screen_content.json') {
-    return '屏幕内容';
+    return tr("屏幕内容");
   }
   if (attachment.mime_type === 'application/vnd.workspace-context+xml') {
-    return '工作区';
+    return tr("工作区");
   }
   return attachment.file_name;
 }

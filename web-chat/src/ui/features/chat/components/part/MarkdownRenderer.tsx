@@ -1,3 +1,4 @@
+import { tr } from '../../../../../locale';
 import { useMemo, useState, type HTMLAttributes, type ImgHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -32,14 +33,14 @@ function MarkdownCodeBlock({
             onClick={() => setAutoWrapEnabled((value) => !value)}
             type="button"
           >
-            自动换行
+            {tr("自动换行")}
           </button>
           <button
             className="markdown-code-action"
             onClick={() => copyText(code)}
             type="button"
           >
-            复制
+            {tr("复制")}
           </button>
         </div>
       </header>

@@ -1,3 +1,4 @@
+import { tr } from '../../../../../../locale';
 import { useState } from 'react';
 import type { WebChatMessage } from '../../../util/chatTypes';
 
@@ -15,7 +16,7 @@ export function SummaryMessageComposable({
           <span className="summary-message-line" />
           <span className="summary-message-badge">
             <span className="summary-message-badge-icon">i</span>
-            <span>系统摘要</span>
+            <span>{tr("系统摘要")}</span>
           </span>
           <span className="summary-message-line" />
         </button>
@@ -29,7 +30,7 @@ export function SummaryMessageComposable({
             role="dialog"
           >
             <header className="summary-message-dialog-header">
-              <strong>系统摘要</strong>
+              <strong>{tr("系统摘要")}</strong>
             </header>
             <div className="summary-message-dialog-divider" />
             <div className="summary-message-dialog-body">
@@ -37,7 +38,7 @@ export function SummaryMessageComposable({
             </div>
             <footer className="summary-message-dialog-footer">
               <button className="summary-message-dialog-button" onClick={() => setOpen(false)} type="button">
-                关闭
+                {tr("关闭")}
               </button>
             </footer>
           </section>

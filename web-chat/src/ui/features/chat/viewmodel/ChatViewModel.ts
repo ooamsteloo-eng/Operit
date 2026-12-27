@@ -1,3 +1,4 @@
+import { isRussian, tr } from '../../../../locale';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   bootstrap,
@@ -925,7 +926,7 @@ export function useChatViewModel(): ChatViewModel {
       return true;
     }
     return window.confirm(
-      `当前消息可能超过上下文上限（${projectedTokens} / ${inputSettings.max_window_tokens}）。仍要发送吗？`
+      (isRussian ? `Сообщение может превысить лимит контекста (${projectedTokens} из ${inputSettings.max_window_tokens}). Всё равно отправить?` : `当前消息可能超过上下文上限（${projectedTokens} / ${inputSettings.max_window_tokens}）。仍要发送吗？`)
     );
   }
 
@@ -992,7 +993,7 @@ export function useChatViewModel(): ChatViewModel {
       }
 
       if (!targetChatId) {
-        throw new Error('无法创建会话');
+        throw new Error(tr("无法创建会话"));
       }
 
       const optimisticUserMessage: WebChatMessage = {
@@ -1091,7 +1092,7 @@ export function useChatViewModel(): ChatViewModel {
   function submitToken() {
     const normalizedToken = tokenDraft.trim();
     if (!normalizedToken) {
-      setError('请输入 Bearer Token');
+      setError(tr("请输入 Bearer Token"));
       return;
     }
 
@@ -1590,7 +1591,7 @@ export function useChatViewModel(): ChatViewModel {
     try {
       return await getMessageLocatorEntries(token, chatId, query);
     } catch (actionError: unknown) {
-      console.error('加载消息定位列表失败', actionError);
+      console.error(tr("加载消息定位列表失败"), actionError);
       handleApiFailure(actionError);
       throw actionError;
     }
@@ -1638,7 +1639,7 @@ export function useChatViewModel(): ChatViewModel {
   const activeChatStyle: ChatStyle = theme?.chat_style === 'bubble' ? 'bubble' : 'cursor';
   const activeInputStyle: InputStyle = theme?.input.style === 'agent' ? 'agent' : 'classic';
 
-  const activeCharacterName = characterSelector?.active_prompt.name ?? '当前角色';
+  const activeCharacterName = characterSelector?.active_prompt.name ?? tr("当前角色");
   const activeCharacterAvatarUrl = characterSelector?.active_prompt.avatar_url ?? null;
 
   const activeStreamingCount = useMemo(

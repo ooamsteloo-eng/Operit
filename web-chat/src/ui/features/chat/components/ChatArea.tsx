@@ -1,3 +1,4 @@
+import { tr } from '../../../../locale';
 import { useEffect, useRef, useState } from 'react';
 import { BubbleStyleChatMessage } from './style/bubble/BubbleStyleChatMessage';
 import { CursorStyleChatMessage } from './style/cursor/CursorStyleChatMessage';
@@ -237,7 +238,7 @@ export function ChatArea({
               }}
               type="button"
             >
-              点击加载更早的历史记录
+              {tr("点击加载更早的历史记录")}
             </button>
           ) : null}
 
@@ -265,11 +266,11 @@ export function ChatArea({
             })
           ) : (
             <section className="chat-empty-state">
-              <strong>{isConversationLoading ? '正在同步会话' : '准备开始聊天'}</strong>
+              <strong>{isConversationLoading ? tr("正在同步会话") : tr("准备开始聊天")}</strong>
               <p>
                 {isConversationLoading
-                  ? '正在按需拉取当前会话的主题和最近消息。'
-                  : '这里会显示手机当前会话、主题和流式回复。'}
+                  ? tr("正在按需拉取当前会话的主题和最近消息。")
+                  : tr("这里会显示手机当前会话、主题和流式回复。")}
               </p>
             </section>
           )}
@@ -284,7 +285,7 @@ export function ChatArea({
               }}
               type="button"
             >
-              点击加载较新的消息
+              {tr("点击加载较新的消息")}
             </button>
           ) : null}
 

@@ -1,3 +1,4 @@
+import { isRussian } from '../../../../locale';
 import { useEffect, useRef, useState } from 'react';
 import { ChatArea } from './ChatArea';
 import { CharacterSelectorPanel } from './CharacterSelectorPanel';
@@ -227,7 +228,7 @@ export function ChatScreenContent({
               activeCharacterAvatarUrl={viewModel.activeCharacterAvatarUrl}
               activeCharacterName={viewModel.activeCharacterName}
               contextCurrentValue={viewModel.contextStats.currentValue}
-              contextLabel={`上下文 ${viewModel.contextStats.percent}%`}
+              contextLabel={(isRussian ? `Контекст: ${viewModel.contextStats.percent}%` : `上下文 ${viewModel.contextStats.percent}%`)}
               contextMaxValue={viewModel.contextStats.maxValue}
               contextPercent={viewModel.contextStats.percent}
               isConnecting={viewModel.isConnecting}

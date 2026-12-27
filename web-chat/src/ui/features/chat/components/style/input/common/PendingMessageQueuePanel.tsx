@@ -1,3 +1,4 @@
+import { tr } from '../../../../../../../locale';
 import { PencilIcon, SendIcon, TrashIcon } from '../../../../util/chatIcons';
 import type { PendingQueueMessageItem } from '../../../../util/chatTypes';
 
@@ -27,7 +28,7 @@ export function PendingMessageQueuePanel({
         onClick={() => onExpandedChange(!expanded)}
         type="button"
       >
-        <strong>待发送队列</strong>
+        <strong>{tr("待发送队列")}</strong>
         <span>{queuedMessages.length}</span>
       </button>
 

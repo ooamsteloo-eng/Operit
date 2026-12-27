@@ -1,3 +1,4 @@
+import { tr } from '../../../../locale';
 import { formatFileSize, isImageAttachment } from '../util/chatUtils';
 import type { WebMessageAttachment } from '../util/chatTypes';
 
@@ -34,7 +35,7 @@ export function AttachmentChip({
       </div>
       {removable && onRemove ? (
         <button onClick={() => onRemove(attachment.id)} type="button">
-          移除
+          {tr("移除")}
         </button>
       ) : null}
     </div>

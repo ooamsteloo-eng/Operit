@@ -1,3 +1,4 @@
+import { isRussian, tr } from '../../../../../../../locale';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   ChevronDownIcon,
@@ -34,77 +35,77 @@ type PendingSelection = {
 };
 
 const AUTO_GLM_WARNING =
-  '禁止使用autoglm作为对话主模型。对话模型和ui控制模型是分离的，请选择任意一个别的聪明的大模型。如有疑问，请仔细阅读文档学习软件的模型配置机制。';
+  tr("禁止使用autoglm作为对话主模型。对话模型和ui控制模型是分离的，请选择任意一个别的聪明的大模型。如有疑问，请仔细阅读文档学习软件的模型配置机制。");
 
 const INFO_COPY = {
   thinkingSettings: {
-    title: '思考',
-    description: '管理思考模式'
+    title: tr("思考"),
+    description: tr("管理思考模式")
   },
   thinkingMode: {
-    title: '思考模式',
-    description: '目前支持Gemini、Qwen3、Claude、豆包、NVIDIA、硅基流动和MNN本地模型，能够启用内置的思考。'
+    title: tr("思考模式"),
+    description: tr("目前支持Gemini、Qwen3、Claude、豆包、NVIDIA、硅基流动和MNN本地模型，能够启用内置的思考。")
   },
   thinkingQuality: {
-    title: '思考程度',
-    description: '仅在思考模式下生效；具体档位与当前模型配置一致。'
+    title: tr("思考程度"),
+    description: tr("仅在思考模式下生效；具体档位与当前模型配置一致。")
   },
   maxMode: {
-    title: 'Max模式',
-    description: '开启后使用更大的上下文窗口。'
+    title: tr("Max模式"),
+    description: tr("开启后使用更大的上下文窗口。")
   },
   memory: {
-    title: '记忆',
-    description: '切换当前对话使用的记忆配置。'
+    title: tr("记忆"),
+    description: tr("切换当前对话使用的记忆配置。")
   },
   memoryAutoUpdate: {
-    title: '自动保存记忆',
-    description: '开启后，当前轮回复结束时会把候选内容加入长期记忆队列。'
+    title: tr("自动保存记忆"),
+    description: tr("开启后，当前轮回复结束时会把候选内容加入长期记忆队列。")
   },
   manualMemoryUpdate: {
-    title: '手动更新记忆',
-    description: '立即基于当前对话内容触发一次记忆保存。'
+    title: tr("手动更新记忆"),
+    description: tr("立即基于当前对话内容触发一次记忆保存。")
   },
   manualConversationSummary: {
-    title: '手动总结对话',
-    description: '立即为当前对话生成一次总结。'
+    title: tr("手动总结对话"),
+    description: tr("立即为当前对话生成一次总结。")
   },
   autoRead: {
-    title: '自动朗读',
-    description: '收到新回复后自动朗读内容。'
+    title: tr("自动朗读"),
+    description: tr("收到新回复后自动朗读内容。")
   },
   autoApprove: {
-    title: '自动批准',
-    description: '开启后，默认直接执行所有工具调用而不再弹出确认。'
+    title: tr("自动批准"),
+    description: tr("开启后，默认直接执行所有工具调用而不再弹出确认。")
   },
   disableGroup: {
-    title: '禁用项',
-    description: '集中管理会影响回复行为的禁用开关。'
+    title: tr("禁用项"),
+    description: tr("集中管理会影响回复行为的禁用开关。")
   },
   disableStream: {
-    title: '禁用流式输出',
-    description: '禁用后，AI回复将一次性完整显示，而不是逐字流式显示。'
+    title: tr("禁用流式输出"),
+    description: tr("禁用后，AI回复将一次性完整显示，而不是逐字流式显示。")
   },
   disableTools: {
-    title: '禁用工具',
-    description: '禁用后，AI将无法调用包括记忆查询在内的内置工具。'
+    title: tr("禁用工具"),
+    description: tr("禁用后，AI将无法调用包括记忆查询在内的内置工具。")
   },
   disablePreferenceDescription: {
-    title: '禁用用户偏好描述',
-    description: '禁用后，系统提示词中不再附加 User preference description 段落。'
+    title: tr("禁用用户偏好描述"),
+    description: tr("禁用后，系统提示词中不再附加 User preference description 段落。")
   }
 } as const;
 
 function currentModelName(selector: WebModelSelectorState | null) {
   const value = selector?.current_model_name?.trim();
-  return value ? value : '未选择';
+  return value ? value : tr("未选择");
 }
 
 function configModelSummary(config: WebModelSelectorConfig) {
   if (config.models.length > 1) {
-    return `${config.models.length}个模型`;
+    return (isRussian ? `Моделей: ${config.models.length}` : `${config.models.length}个模型`);
   }
-  return config.model_name || '未选择';
+  return config.model_name || tr("未选择");
 }
 
 function joinClasses(...values: Array<string | false | null | undefined>) {
@@ -288,7 +289,7 @@ function ClassicModelSelectorItem({
           <ClassicInfoSpacer />
           <span className="classic-settings-popup-summary-shell">
             <span className="classic-settings-popup-summary">
-              <strong>模型:</strong>
+              <strong>{tr("模型:")}</strong>
               <span className="classic-settings-popup-summary-value">{modelName}</span>
             </span>
           </span>
@@ -299,10 +300,10 @@ function ClassicModelSelectorItem({
 
         {expanded ? (
           <div className="classic-model-selector-body">
-            {loading ? <div className="classic-model-selector-empty">正在加载模型配置...</div> : null}
+            {loading ? <div className="classic-model-selector-empty">{tr("正在加载模型配置...")}</div> : null}
 
             {!loading && !selector?.configs.length ? (
-              <div className="classic-model-selector-empty">没有可用的模型</div>
+              <div className="classic-model-selector-empty">{tr("没有可用的模型")}</div>
             ) : null}
 
             {!loading
@@ -331,7 +332,7 @@ function ClassicModelSelectorItem({
                         {hasMultipleModels ? (
                           <span className="classic-model-selector-config-tail">
                             <span className="classic-model-selector-config-count">
-                              {config.models.length}个模型
+                              {isRussian ? `Моделей: ${config.models.length}` : `${config.models.length}个模型`}
                             </span>
                             {isExpanded ? <ChevronUpIcon size={16} /> : <ChevronDownIcon size={16} />}
                           </span>
@@ -372,7 +373,7 @@ function ClassicModelSelectorItem({
 
             {selector?.locked_by_character_card ? (
               <div className="classic-model-selector-lock-hint">
-                当前角色卡已固定模型: {selector.locked_character_card_name || '当前角色'}
+                {tr("当前角色卡已固定模型:")} {selector.locked_character_card_name || tr("当前角色")}
               </div>
             ) : null}
 
@@ -418,7 +419,7 @@ function ClassicMemorySelectorItem({
 }) {
   const currentProfileName =
     memorySelector?.profiles.find((profile) => profile.id === memorySelector.current_profile_id)?.name ??
-    '未选择';
+    tr("未选择");
 
   return (
     <>
@@ -430,7 +431,7 @@ function ClassicMemorySelectorItem({
         <ClassicInfoSpacer />
         <span className="classic-settings-popup-summary-shell">
           <span className="classic-settings-popup-summary">
-            <strong>记忆:</strong>
+            <strong>{tr("记忆:")}</strong>
             <span className="classic-settings-popup-summary-value">{currentProfileName}</span>
           </span>
         </span>
@@ -459,7 +460,7 @@ function ClassicMemorySelectorItem({
           })}
           {onManageClick ? (
             <button className="classic-settings-manage-button" onClick={onManageClick} type="button">
-              管理配置
+              {tr("管理配置")}
             </button>
           ) : null}
         </div>
@@ -500,8 +501,8 @@ function ClassicThinkingSettingsItem({
         <ClassicInfoButton onClick={onInfoClick} />
         <ClassicInfoSpacer />
         <span className="classic-settings-popup-summary">
-          <strong>思考:</strong>
-          <span className="classic-settings-popup-summary-value">{enabled ? '思考模式' : '关闭'}</span>
+          <strong>{tr("思考:")}</strong>
+          <span className="classic-settings-popup-summary-value">{enabled ? tr("思考模式") : tr("关闭")}</span>
         </span>
         <span className="classic-settings-popup-chevron">
           {expanded ? <ChevronUpIcon size={18} /> : <ChevronDownIcon size={18} />}
@@ -515,7 +516,7 @@ function ClassicThinkingSettingsItem({
             icon={TuneIcon}
             onInfoClick={onToggleInfoClick}
             onToggle={onToggle}
-            title="思考模式"
+            title={tr("思考模式")}
           />
           {enabled && qualityMapping?.mode === 'levels' ? (
             <ClassicSettingsRow className="is-child">
@@ -525,7 +526,7 @@ function ClassicThinkingSettingsItem({
               <ClassicInfoButton onClick={onQualityInfoClick} />
               <ClassicInfoSpacer />
               <ThinkingQualitySlider
-                label="思考程度"
+                label={tr("思考程度")}
                 mapping={qualityMapping}
                 onChange={onQualityChange}
                 value={qualityOptionId}
@@ -576,7 +577,7 @@ function ClassicDisableSettingsGroup({
         <ClassicInfoButton onClick={onGroupInfoClick} />
         <ClassicInfoSpacer />
         <span className="classic-settings-popup-summary">
-          <strong>禁用项:</strong>
+          <strong>{tr("禁用项:")}</strong>
           <span className="classic-settings-popup-summary-value">{`${disabledCount}/3`}</span>
         </span>
         <span className="classic-settings-popup-chevron">
@@ -591,21 +592,21 @@ function ClassicDisableSettingsGroup({
             icon={InfoIcon}
             onInfoClick={onDisableStreamOutputInfoClick}
             onToggle={onDisableStreamOutput}
-            title="禁用流式输出"
+            title={tr("禁用流式输出")}
           />
           <ClassicSettingItem
             checked={!enableTools}
             icon={TuneIcon}
             onInfoClick={onDisableToolsInfoClick}
             onToggle={onToggleTools}
-            title="禁用工具"
+            title={tr("禁用工具")}
           />
           <ClassicSettingItem
             checked={disableUserPreferenceDescription}
             icon={PersonIcon}
             onInfoClick={onDisablePreferenceDescriptionInfoClick}
             onToggle={onDisablePreferenceDescription}
-            title="禁用用户偏好描述"
+            title={tr("禁用用户偏好描述")}
           />
         </div>
       ) : null}
@@ -763,8 +764,8 @@ export function ClassicChatSettingsBar({
                   onExpandedChange={setShowModelDropdown}
                   onInfoClick={() =>
                     openInfo({
-                      title: '模型配置',
-                      description: '在这里选择一个已经配置好的模型，或者点击下方的管理配置去新建或修改模型'
+                      title: tr("模型配置"),
+                      description: tr("在这里选择一个已经配置好的模型，或者点击下方的管理配置去新建或修改模型")
                     })
                   }
                   onSelectModel={onSelectModelConfig}
@@ -832,7 +833,7 @@ export function ClassicChatSettingsBar({
                   onToggle={() => {
                     void onUpdateInputSettings({ enable_max_context_mode: !enableMaxContextMode });
                   }}
-                  title="Max模式"
+                  title={tr("Max模式")}
                 />
 
                 <div className="classic-settings-divider" />
@@ -844,7 +845,7 @@ export function ClassicChatSettingsBar({
                   onToggle={() => {
                     void onUpdateInputSettings({ enable_memory_auto_update: !enableMemoryAutoUpdate });
                   }}
-                  title="自动保存记忆"
+                  title={tr("自动保存记忆")}
                 />
 
                 <ClassicActionSettingItem
@@ -854,7 +855,7 @@ export function ClassicChatSettingsBar({
                     onToggleSettings();
                   }}
                   onInfoClick={() => openInfo(INFO_COPY.manualMemoryUpdate)}
-                  title="手动更新记忆"
+                  title={tr("手动更新记忆")}
                 />
 
                 <ClassicActionSettingItem
@@ -864,7 +865,7 @@ export function ClassicChatSettingsBar({
                     onToggleSettings();
                   }}
                   onInfoClick={() => openInfo(INFO_COPY.manualConversationSummary)}
-                  title="手动总结对话"
+                  title={tr("手动总结对话")}
                 />
 
                 <div className="classic-settings-divider" />
@@ -876,7 +877,7 @@ export function ClassicChatSettingsBar({
                   onToggle={() => {
                     void onUpdateInputSettings({ enable_auto_read: !enableAutoRead });
                   }}
-                  title="自动朗读"
+                  title={tr("自动朗读")}
                 />
 
                 <div className="classic-settings-divider" />
@@ -890,7 +891,7 @@ export function ClassicChatSettingsBar({
                       permission_level: permissionLevel === 'ALLOW' ? 'ASK' : 'ALLOW'
                     });
                   }}
-                  title="自动批准"
+                  title={tr("自动批准")}
                 />
               </div>
             </div>

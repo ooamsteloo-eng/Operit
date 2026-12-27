@@ -1,3 +1,4 @@
+import { tr } from '../../../../locale';
 import { useRef, type ChangeEvent, type ReactNode } from 'react';
 import {
   DataObjectIcon,
@@ -72,14 +73,14 @@ export function AttachmentSelector({
   }
 
   const selectorItems: AttachmentSelectorItem[] = [
-    { title: '照片', onClick: () => imageInputRef.current?.click(), icon: ImageAttachmentIcon },
-    { title: '拍照', disabled: true, icon: PlusIcon },
-    { title: '记忆', disabled: true, icon: DataObjectIcon },
-    { title: '文件', onClick: () => fileInputRef.current?.click(), icon: DescriptionAttachmentIcon },
-    { title: '屏幕内容', disabled: true, icon: ScreenshotMonitorIcon },
-    { title: '通知', disabled: true, icon: PlusIcon },
-    { title: '定位', disabled: true, icon: PlusIcon },
-    { title: '包', disabled: true, icon: PlusIcon }
+    { title: tr("照片"), onClick: () => imageInputRef.current?.click(), icon: ImageAttachmentIcon },
+    { title: tr("拍照"), disabled: true, icon: PlusIcon },
+    { title: tr("记忆"), disabled: true, icon: DataObjectIcon },
+    { title: tr("文件"), onClick: () => fileInputRef.current?.click(), icon: DescriptionAttachmentIcon },
+    { title: tr("屏幕内容"), disabled: true, icon: ScreenshotMonitorIcon },
+    { title: tr("通知"), disabled: true, icon: PlusIcon },
+    { title: tr("定位"), disabled: true, icon: PlusIcon },
+    { title: tr("包"), disabled: true, icon: PlusIcon }
   ];
 
   const fileInputs = (

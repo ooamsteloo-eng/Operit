@@ -1,3 +1,4 @@
+import { tr } from '../../../../locale';
 import { ApiError } from '../util/chatApi';
 import type {
   ContextStatsSnapshot,
@@ -12,7 +13,7 @@ export function normalizeError(error: unknown) {
   if (error instanceof Error) {
     return error.message;
   }
-  return '发生未知错误';
+  return tr("发生未知错误");
 }
 
 export function buildVisibleChats(chats: WebChatSummary[], search: string) {

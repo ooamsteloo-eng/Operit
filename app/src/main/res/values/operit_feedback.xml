@@ -27,4 +27,6 @@
     <string name="operit_feedback_dialog">compose_dsl dialog runtime error: %1$s</string>
     <string name="operit_feedback_path">compose_dsl screen path is blank</string>
     <string name="operit_feedback_screen">compose_dsl screen not found: %1$s:%2$s</string>
+    <string name="tasker_agent_action">AI Agent Action</string>
+    <string name="tasker_workflow">Operit Workflow</string>
 </resources>

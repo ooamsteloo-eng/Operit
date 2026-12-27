@@ -1,3 +1,4 @@
+import { isRussian, tr } from '../../../../../locale';
 import { useMemo, useState } from 'react';
 import { FileDiffDisplay, type FileDiff } from './FileDiffDisplay';
 import { ToolResultDetailDialog } from './DialogComponents';
@@ -51,7 +52,7 @@ function isFileDiffTool(toolName: string) {
 }
 
 function normalizeToolResult(block: WebMessageContentBlock) {
-  const toolName = block.attrs?.name?.trim() || '未知工具';
+  const toolName = block.attrs?.name?.trim() || tr("未知工具");
   const status = (block.attrs?.status?.trim()?.toLowerCase() || 'success');
   const outerContent = block.content ?? '';
   const rawResultContent = extractTaggedContent(outerContent, 'content') || outerContent.trim();
@@ -76,7 +77,7 @@ function buildSummaryText(result: string, isSuccess: boolean) {
   if (result.trim()) {
     return result.slice(0, 200);
   }
-  return isSuccess ? '执行成功' : '执行失败';
+  return isSuccess ? tr("执行成功") : tr("执行失败");
 }
 
 function buildSemanticDescription(toolName: string, summaryText: string, result: string, isSuccess: boolean) {
@@ -86,10 +87,10 @@ function buildSemanticDescription(toolName: string, summaryText: string, result:
     .trim();
   const preview =
     normalizedPreview.length <= 20 ? normalizedPreview : `${normalizedPreview.slice(0, 20)}...`;
-  const statusLabel = isSuccess ? '成功' : '失败';
+  const statusLabel = isSuccess ? tr("成功") : tr("失败");
   return preview
-    ? `工具执行结果: ${toolName}，${statusLabel}，${preview}`
-    : `工具执行结果: ${toolName}，${statusLabel}，${summaryText}`;
+    ? (isRussian ? `Результат вызова ${toolName}: ${statusLabel}. ${preview}` : `工具执行结果: ${toolName}，${statusLabel}，${preview}`)
+    : (isRussian ? `Результат вызова ${toolName}: ${statusLabel}. ${summaryText}` : `工具执行结果: ${toolName}，${statusLabel}，${summaryText}`);
 }
 
 export function ToolResultDisplay({ block }: { block: WebMessageContentBlock }) {

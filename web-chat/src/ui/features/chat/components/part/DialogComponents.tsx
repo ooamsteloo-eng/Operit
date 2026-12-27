@@ -1,3 +1,4 @@
+import { isRussian, tr } from '../../../../../locale';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ParamVisualizer } from './ParamVisualizer';
 import {
@@ -146,7 +147,7 @@ export function ContentDetailDialog({
             <div className="structured-modal-actions">
               {isXmlContent && !isDiffContent ? (
                 <button
-                  aria-label={isRawView ? '切换到可视视图' : '切换到原始视图'}
+                  aria-label={isRawView ? tr("切换到可视视图") : tr("切换到原始视图")}
                   className="structured-modal-icon-button"
                   onClick={() => setRawView((value) => !value)}
                   type="button"
@@ -171,7 +172,7 @@ export function ContentDetailDialog({
 
           <footer className="structured-modal-footer">
             <button className="structured-modal-primary" onClick={onDismiss} type="button">
-              关闭
+              {tr("关闭")}
             </button>
           </footer>
         </div>
@@ -207,12 +208,12 @@ export function ToolResultDetailDialog({
                 size={20}
               />
               <div className="structured-modal-title-stack">
-                <strong>{`${toolName} ${isSuccess ? '执行成功' : '执行失败'}`}</strong>
+                <strong>{(isRussian ? `${toolName}: ${isSuccess ? 'выполнено' : 'ошибка выполнения'}` : `${toolName} ${isSuccess ? '执行成功' : '执行失败'}`)}</strong>
               </div>
             </div>
             <div className="structured-modal-actions">
               <button
-                aria-label="复制结果"
+                aria-label={tr("复制结果")}
                 className="structured-modal-icon-button"
                 onClick={() => copyText(result)}
                 type="button"
@@ -230,7 +231,7 @@ export function ToolResultDetailDialog({
 
           <footer className="structured-modal-footer">
             <button className="structured-modal-primary" onClick={onDismiss} type="button">
-              关闭
+              {tr("关闭")}
             </button>
           </footer>
         </div>

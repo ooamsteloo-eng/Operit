@@ -1,8 +1,9 @@
+import { webLocale } from '../../../../locale';
 import type { CSSProperties } from 'react';
 import type { WebChatMessage, WebMessageAttachment, WebThemeSnapshot } from './chatTypes';
 
 export function formatTime(timestamp: number) {
-  return new Intl.DateTimeFormat('zh-CN', {
+  return new Intl.DateTimeFormat(webLocale, {
     hour: '2-digit',
     minute: '2-digit'
   }).format(timestamp);

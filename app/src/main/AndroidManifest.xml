@@ -298,7 +298,7 @@
             android:name=".integrations.tasker.ActivityConfigAIAgentAction"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_simple"
-            android:label="AI Agent Action">
+            android:label="@string/tasker_agent_action">
             <intent-filter>
                 <action android:name="net.dinglisch.android.tasker.ACTION_EDIT_EVENT" />
             </intent-filter>
@@ -449,7 +449,7 @@
         <activity
             android:name=".integrations.tasker.WorkflowTaskerActivityConfig"
             android:exported="true"
-            android:label="Operit Workflow"
+            android:label="@string/tasker_workflow"
             android:icon="@mipmap/ic_launcher_simple">
             <intent-filter>
                 <action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" />

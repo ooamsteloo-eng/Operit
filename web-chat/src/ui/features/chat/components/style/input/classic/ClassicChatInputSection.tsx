@@ -1,3 +1,4 @@
+import { tr } from '../../../../../../../locale';
 import { useEffect, useRef, useState } from 'react';
 import { uploadedAttachmentToMessageAttachment } from '../../../../attachments/AttachmentUtils';
 import { AttachmentChip } from '../../../AttachmentChip';
@@ -19,9 +20,9 @@ import type {
 } from '../../../../util/chatTypes';
 
 function processingLabel(stage: InputProcessingStage) {
-  if (stage === 'connecting') return '正在同步会话与主题';
-  if (stage === 'uploading') return '正在上传附件';
-  if (stage === 'streaming') return '正在接收回复';
+  if (stage === 'connecting') return tr("正在同步会话与主题");
+  if (stage === 'uploading') return tr("正在上传附件");
+  if (stage === 'streaming') return tr("正在接收回复");
   return '';
 }
 
@@ -142,7 +143,7 @@ export function ClassicChatInputSection({
                 submitCurrentAction();
               }
             }}
-            placeholder="发消息给当前会话..."
+            placeholder={tr("发消息给当前会话...")}
             ref={textareaRef}
             rows={1}
             value={messageInput}
@@ -157,7 +158,7 @@ export function ClassicChatInputSection({
           onClick={() => {
             onAttachmentPanelChange(!attachmentPanelOpen);
           }}
-          title="附件"
+          title={tr("附件")}
           type="button"
         >
           <PlusIcon size={18} />

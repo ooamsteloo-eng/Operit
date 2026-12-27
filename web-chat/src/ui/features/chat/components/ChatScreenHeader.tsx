@@ -1,3 +1,4 @@
+import { tr } from '../../../../locale';
 import { useMemo, useState } from 'react';
 import { ChatHeader } from './ChatHeader';
 
@@ -64,12 +65,12 @@ export function ChatScreenHeader({
   const [showStats, setShowStats] = useState(false);
   const statusLabel = useMemo(() => {
     if (isConnecting) {
-      return '同步中';
+      return tr("同步中");
     }
     if (isStreaming) {
-      return '回复中';
+      return tr("回复中");
     }
-    return '已连接';
+    return tr("已连接");
   }, [isConnecting, isStreaming]);
   const totalTokens = contextCurrentValue;
   const ringTone =
@@ -102,15 +103,15 @@ export function ChatScreenHeader({
             <span>{statusLabel}</span>
             <strong>{contextLabel}</strong>
             <div className="chat-screen-header-stat-row">
-              <span>当前窗口</span>
+              <span>{tr("当前窗口")}</span>
               <strong>{contextCurrentValue}</strong>
             </div>
             <div className="chat-screen-header-stat-row">
-              <span>窗口上限</span>
+              <span>{tr("窗口上限")}</span>
               <strong>{contextMaxValue}</strong>
             </div>
             <div className="chat-screen-header-stat-row is-highlight">
-              <span>总计估算</span>
+              <span>{tr("总计估算")}</span>
               <strong>{totalTokens}</strong>
             </div>
           </div>
