@@ -14,13 +14,14 @@ on:
           - ':app:assembleClone'
           - ':app:bundleRelease'
   push:
-    branches: [main]
+    branches: [main, feat/russian-localization]
     paths:
       - .github/workflows/android-build.yml
       - .gitmodules
       - .npmrc
       - app/**
       - build.gradle.kts
+      - ci/script/check_russian*.py
       - ci/script/download_android_dependencies.sh
       - ci/script/prepare_android_dependencies.py
       - cmake/**
@@ -63,6 +64,9 @@ env:
 
 jobs:
   build:
+    if: >-
+      github.ref != 'refs/heads/feat/russian-localization' ||
+      (github.repository == 'ooamsteloo-eng/Operit' && github.event.repository.private == false)
     name: Build Android artifacts
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -185,6 +189,15 @@ jobs:
           npm ci --no-audit --no-fund
           npm --prefix web-chat ci --no-audit --no-fund
 
+      - name: Check Russian resources and web chat
+        if: github.ref == 'refs/heads/feat/russian-localization'
+        run: |
+          python3 ci/script/check_russian_aapt2.py \
+            --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" \
+            --android-jar "$ANDROID_HOME/platforms/android-36/android.jar"
+          npm --prefix web-chat run typecheck
+          node web-chat/scripts/check-locale.mjs
+
       - name: Build WebChat assets
         run: |
           npm run build:webchat
@@ -213,10 +226,20 @@ jobs:
             *) echo "Unsupported workflow event: $EVENT_NAME" >&2; exit 2 ;;
           esac
           chmod +x ./gradlew
-          ./gradlew "$gradle_task" --stacktrace --no-daemon
+          if [[ "$GITHUB_REF" == refs/heads/feat/russian-localization ]]; then
+            ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --no-daemon --max-workers=2
+            mapfile -t apks < <(find app/build/outputs/apk/debug -name '*.apk')
+            (( ${#apks[@]} > 0 ))
+            for apk in "${apks[@]}"; do
+              "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$apk"
+              sha256sum "$apk"
+            done
+          else
+            ./gradlew "$gradle_task" --stacktrace --no-daemon
+          fi
 
       - name: Upload Android reports
-        if: always()
+        if: always() && github.ref != 'refs/heads/feat/russian-localization'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: operit-android-reports-${{ github.run_number }}
@@ -227,7 +250,7 @@ jobs:
           retention-days: 14
 
       - name: Upload successful Android outputs
-        if: success()
+        if: success() && github.ref != 'refs/heads/feat/russian-localization'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: operit-android-${{ github.run_number }}
