@@ -1,5 +1,6 @@
 """Audit Russian resources from the repository root. Use --strict for release builds."""
 import argparse
+import json
 from collections import Counter
 from pathlib import Path
 import re
@@ -23,6 +24,25 @@ def strings(locale):
     return result, root
 
 
+
+def reference_text(key, original):
+    # Keep literal @ directives, JSON and whitespace intact after Android parsing.
+    if original.startswith('@'):
+        return '\\' + original
+    value = re.sub(r'(?<!\\)"', r'\\"', original)
+    if value != value.strip():
+        value = '"' + value + '"'
+    return value
+
+
+def invariants():
+    catalog = json.loads(Path(__file__).with_name('russian_invariants.json').read_text(encoding='utf8'))
+    keys = [k for entries in catalog.values() for k in entries]
+    if len(keys) != len(set(keys)):
+        raise ValueError('Duplicate invariant key')
+    return catalog, set(keys) - set(catalog['voice']) - set(catalog['date'])
+
+
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser()
@@ -34,15 +54,36 @@ def main():
     english, _ = strings('-en')
     ru, localized = strings('-ru')
     missing = source.keys() - ru.keys()
-    errors = []
+    catalog, fixed = invariants()
+    errors = sorted(set().union(*map(set, catalog.values())) - source.keys())
+    dates = {'date_format_pattern': 'd MMMM yyyy', 'date_format_chinese': 'dd.MM.yyyy'}
     for key, value in ru.items():
-        if key not in source or not value.strip() or HAN.search(value):
+        if key not in source or not value.strip():
             errors.append(key)
         elif Counter(TOKEN.findall(value)) != Counter(TOKEN.findall(source[key])):
             errors.append(key)
-        elif value not in {'Operit AI', 'CSV'} and (
-                value == english.get(key) or not CYR.search(value)):
+        elif key in fixed:
+            if value != reference_text(key, english.get(key, source[key])):
+                errors.append(key)
+        elif key in dates:
+            if value != dates[key]:
+                errors.append(key)
+        elif value == english.get(key) or not CYR.search(value):
             errors.append(key)
+        elif key in catalog['voice']:
+            if HAN.findall(value) != HAN.findall(english[key]):
+                errors.append(key)
+        elif HAN.search(value):
+            errors.append(key)
+    ack = ru.get('a11y_wizard_risk_acknowledgment', '')
+    for key in ('accessibility_risk_warning_input', 'accessibility_risk_warning_input_error'):
+        if not ack or ack not in ru.get(key, ''):
+            errors.append(key)
+    if 'agreement_serious_content' in ru:
+        tags = r'<[^>]+>'
+        if re.findall(tags, ru['agreement_serious_content']) != re.findall(tags, english['agreement_serious_content']):
+            errors.append('agreement_serious_content')
+    print('Preserved reference strings:', len(fixed & ru.keys()), 'Russian date patterns:', len(dates.keys() & ru.keys()))
     for group in base.findall('plurals'):
         key = group.attrib['name']
         expected = Counter(TOKEN.findall(group.findtext("item[@quantity='other']", '')))
