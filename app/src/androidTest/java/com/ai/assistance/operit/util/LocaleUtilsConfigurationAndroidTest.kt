@@ -12,6 +12,15 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class LocaleUtilsConfigurationAndroidTest {
 
+    @Test fun automaticLanguage_doesNotPinResolvedRussianLocale() {
+        val ru = Locale.forLanguageTag("ru-RU")
+        assertEquals("", LocaleUtils.applicationLocaleOverride(LocaleUtils.LanguageCodes.AUTO, ru).toLanguageTags())
+        assertEquals("ru-RU,en", LocaleUtils.applicationLocaleOverride("ru", ru).toLanguageTags())
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val overridden = context.createConfigurationContext(LocaleUtils.createLocaleOverrideConfiguration(ru))
+        assertEquals(LocaleUtils.getCurrentSystemLocale(context), LocaleUtils.getCurrentSystemLocale(overridden))
+    }
+
     @Test fun russianLocale_selectableWithRegionalVariantsAndEnglishFallback() {
         val ru = Locale.forLanguageTag("ru")
         assertEquals(ru, LocaleUtils.getLocaleForLanguageCode("ru-RU"))
