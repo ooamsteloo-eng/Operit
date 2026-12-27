@@ -12,6 +12,26 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class LocaleUtilsConfigurationAndroidTest {
 
+    @Test fun russianLocale_selectableWithRegionalVariantsAndEnglishFallback() {
+        val ru = Locale.forLanguageTag("ru")
+        assertEquals(ru, LocaleUtils.getLocaleForLanguageCode("ru-RU"))
+        assertEquals(ru, LocaleUtils.getLocaleForLanguageCode("ru_KZ"))
+        assertEquals("Русский", LocaleUtils.getSupportedLanguages().single { it.code == "ru" }.nativeName)
+        val config = LocaleUtils.createLocaleOverrideConfiguration(ru)
+        assertEquals(ru, config.locales[0])
+        assertEquals(Locale.ENGLISH, config.locales[1])
+        assertEquals("ru,en", LocaleUtils.createCompatLocaleList(ru).toLanguageTags())
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+            .createConfigurationContext(config)
+        assertEquals("Настройки", context.getString(R.string.nav_settings))
+        val key = R.plurals.chat_delete_selected_messages_confirm
+        for ((n, form) in listOf(1 to "выбранное сообщение", 2 to "выбранных сообщения",
+            5 to "выбранных сообщений", 11 to "выбранных сообщений", 21 to "выбранное сообщение")) {
+            assertEquals("Удалить $n $form? Это действие нельзя отменить.",
+                context.resources.getQuantityString(key, n, n))
+        }
+    }
+
     @Test fun localeOverride_onlyDefinesLocaleFields() {
         val override = LocaleUtils.createLocaleOverrideConfiguration(Locale.US)
 

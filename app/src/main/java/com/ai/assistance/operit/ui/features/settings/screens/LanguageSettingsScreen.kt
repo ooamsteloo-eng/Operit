@@ -40,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.ai.assistance.operit.ui.components.CustomScaffold
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
@@ -160,6 +161,9 @@ fun LanguageItem(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
+    val uiLocale = LocalConfiguration.current.locales[0]
+    val russian = uiLocale.language == LocaleUtils.LanguageCodes.RUSSIAN
+    val automatic = language.code == LocaleUtils.LanguageCodes.AUTO
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -179,11 +183,16 @@ fun LanguageItem(
                 .padding(start = 16.dp)
         ) {
             Text(
-                text = language.displayName,
+                text = when {
+                    !russian -> language.displayName
+                    automatic -> stringResource(R.string.speech_services_simple_tts_locale_follow_system)
+                    else -> Locale.forLanguageTag(language.code).getDisplayName(uiLocale)
+                        .replaceFirstChar { it.titlecase(uiLocale) }
+                },
                 style = MaterialTheme.typography.bodyLarge
             )
             Text(
-                text = language.nativeName,
+                text = if (russian && automatic) uiLocale.getDisplayName(uiLocale) else language.nativeName,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
