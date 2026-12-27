@@ -28,5 +28,5 @@
     <string name="operit_feedback_path">Не указан путь к экрану compose_dsl</string>
     <string name="operit_feedback_screen">Экран compose_dsl не найден: %1$s:%2$s</string>
     <string name="tasker_agent_action">Действие ИИ-агента</string>
-    <string name="tasker_workflow">Сценарий Operit</string>
+    <string name="tasker_workflow">Рабочий процесс Operit</string>
 </resources>

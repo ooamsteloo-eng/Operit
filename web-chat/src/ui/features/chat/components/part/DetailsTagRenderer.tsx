@@ -1,3 +1,4 @@
+import { tr } from '../../../../../locale';
 import { useMemo, useState, type ReactNode } from 'react';
 import { AnimatedExpandBody, StructuredExpandRow } from './StructuredExpand';
 import type { WebMessageContentBlock } from '../../util/chatTypes';
@@ -27,7 +28,7 @@ export function DetailsTagRenderer({
   const body = useMemo(() => removeSummary(innerContent), [innerContent]);
   const defaultExpanded = useMemo(() => hasOpenAttribute(block.xml ?? ''), [block.xml]);
   const [expanded, setExpanded] = useState(() => defaultExpanded);
-  const title = summary || 'Details';
+  const title = summary || tr("Details");
 
   return (
     <section className="structured-details-block">

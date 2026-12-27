@@ -85,7 +85,7 @@ function BubbleUserImageLinks({
             onClick={() => window.open(imageLink.asset_url ?? '', '_blank', 'noopener,noreferrer')}
             type="button"
           >
-            <img alt="User uploaded content" src={imageLink.asset_url} />
+            <img alt={tr("User uploaded content")} src={imageLink.asset_url} />
           </button>
         ) : (
           <MessageAttachmentTag
@@ -187,7 +187,7 @@ export function BubbleUserMessageComposable({
             ) : null}
             {showAvatar ? (
               <UserBubbleAvatar
-                name={userName || 'User'}
+                name={userName || tr("User")}
                 url={message.avatar_url ?? theme?.avatars.user_avatar_url}
               />
             ) : null}
@@ -246,7 +246,7 @@ export function BubbleUserMessageComposable({
         </div>
         {showAvatar ? (
           <UserBubbleAvatar
-            name={userName || 'User'}
+            name={userName || tr("User")}
             url={message.avatar_url ?? theme?.avatars.user_avatar_url}
           />
         ) : null}

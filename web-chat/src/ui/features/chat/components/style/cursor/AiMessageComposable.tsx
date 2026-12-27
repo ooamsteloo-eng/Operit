@@ -1,3 +1,4 @@
+import { tr } from '../../../../../../locale';
 import { MessageAttachmentTag } from '../../attachments';
 import { CustomXmlRenderer } from '../../part/CustomXmlRenderer';
 import { assistantCompactMeta } from '../../../util/chatUtils';
@@ -17,7 +18,7 @@ export function AiMessageComposable({
   return (
     <article className="cursor-ai-message">
       <div className="cursor-message-header">
-        <strong className="cursor-message-label">Response</strong>
+        <strong className="cursor-message-label">{tr("Response")}</strong>
         {detailText ? (
           <span className="cursor-message-detail" title={detailText}>
             {detailText}

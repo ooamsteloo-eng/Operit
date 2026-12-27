@@ -1,4 +1,4 @@
-import { tr } from '../../../../../../locale';
+import { isRussian, tr } from '../../../../../../locale';
 import { MessageAttachmentTag } from '../../attachments';
 import { GlassSurface } from '../../part/GlassSurface';
 import { effectiveUserDisplayContent, effectiveUserDisplayName } from '../../../util/chatUtils';
@@ -27,7 +27,7 @@ export function UserMessageComposable({
   theme: WebThemeSnapshot | null;
 }) {
   const userName = effectiveUserDisplayName(message, theme);
-  const promptTitle = message.display_name_is_proxy && userName ? `Prompt by ${userName}` : 'Prompt';
+  const promptTitle = message.display_name_is_proxy && userName ? (isRussian ? `Автор запроса: ${userName}` : `Prompt by ${userName}`) : tr("Prompt");
   const imageLinks = message.image_links ?? [];
   const cursorUserColor =
     theme?.bubble.cursor_user_follow_theme

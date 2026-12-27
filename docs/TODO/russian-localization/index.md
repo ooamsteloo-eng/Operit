@@ -10,6 +10,10 @@
 
 Язык доступен в настройках и по системной локали. Изменения затрагивают запуск, чат, разрешения, локальные модели, справку по аватарам, соглашения, настройки, инструменты, плагины и восстановление данных. Перевод условий использования не является юридической экспертизой. До распространения APK необходимы проверка прав на графику, сборка, lint, тесты и проверка интерфейса на эмуляторе. Отдельный аудит строк Kotlin и справочных материалов продолжается.
 
+Из Kotlin и манифеста вынесены ещё 179 строк. В файлах reasoning_rules.xml, operit_ui.xml, operit_extra.xml и operit_feedback.xml их соответственно 54, 52, 44 и 29. Вместе с основным файлом AAPT2 скомпоновал 7895 строк. Эта проверка использует сокращённый манифест и не собирает приложение.
+
+Встроенный веб-чат локальной сети выбирает русский по языку браузера. Для других языков сохранён исходный вариант интерфейса. Тест рендерит AIChatScreen для ru, ru-RU, zh-CN и en-US без подключения к телефону. Он проверяет историю чатов, форму подключения и отсутствие китайских символов в начальной русской разметке. Обмен сообщениями с устройством и визуальная проверка в браузере остаются отдельными этапами. Внешний сайт справки не изменён.
+
 ## Проверка
 
 Из корня репозитория запустите следующие команды в окружении Python 3.11 или новее.
@@ -19,6 +23,11 @@ python ci/script/check_localizations.py --base v1.12.2 --candidate HEAD
 python ci/script/check_russian.py
 python ci/script/check_russian.py --scan-ui
 python ci/script/check_russian.py --strict --missing
+python ci/script/check_russian_aapt2.py --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2" --android-jar "$ANDROID_HOME/platforms/android-36/android.jar"
+npm --prefix web-chat ci --ignore-scripts --no-audit --no-fund
+npm --prefix web-chat run typecheck
+node web-chat/scripts/check-locale.mjs
+npm --prefix web-chat run build
 ```
 
 Сканер Kotlin выводит возможные совпадения, включая интерполяции и служебные строки. Он не обнаружит все составные сообщения. Строгая проверка завершится с ошибкой, пока остаются пропуски.
@@ -30,9 +39,17 @@ python ci/script/check_russian.py --strict --missing
 ```sh
 git submodule update --init terminal
 python ci/script/prepare_android_dependencies.py --profile full --archives ../archives --repository .
+npm ci --no-audit --no-fund
+npm --prefix web-chat ci --no-audit --no-fund
+npm run build:webchat
+npm run build:examples:github
+python tools/example_packages/sync_example_packages.py --no-hot-reload
 bash gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
 В Windows используйте gradlew.bat вместо bash gradlew. До распространения проверьте APK через `apksigner verify --verbose --print-certs`. На отдельном тестовом устройстве ARM64 с Android 8 или новее выполните `:app:connectedDebugAndroidTest`. Проверьте первый запуск, настройки, чат, переключение языка, русскую системную локаль, резервный английский язык и длинные подписи.
 
-Сборка и запуск пока не подтверждены. Для распространения сохраните уведомления авторов и условия LGPL-3.0-only исходного тега, приложите тексты LGPL и GPL, предоставьте соответствующие исходники и отдельно проверьте права на оформление и сторонние компоненты.
+Полная сборка Android и запуск пока не подтверждены. При локальной попытке компиляции Kotlin не хватило памяти с лимитом кучи 2400 МБ. Три изолированных теста JUnit для выбора локали прошли с подменой хранилища настроек и журнала. Это не проверка переключения языка на устройстве.
+
+Для ветки feat/russian-localization публичного форка в Android Build добавлены проверки ресурсов и веб-чата, сборка debug, модульные тесты, lint и проверка подписи. Загрузка отчётов и бинарных файлов для этой ветки отключена. Наличие конфигурации не означает, что GitHub Actions запустил сборку.
+ Для распространения сохраните уведомления авторов и условия LGPL-3.0-only исходного тега, приложите тексты LGPL и GPL, предоставьте соответствующие исходники и отдельно проверьте права на оформление и сторонние компоненты.

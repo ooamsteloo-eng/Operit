@@ -1,3 +1,4 @@
+import { tr } from '../../../../locale';
 import type {
   WebActivePromptTarget,
   WebBootstrapResponse,
@@ -391,7 +392,7 @@ export async function streamMessage(
 
   if (!response.ok || !response.body) {
     const fallback = await parseJsonResponse<{ error?: string }>(response);
-    throw new ApiError(fallback.error ?? 'Streaming request failed', response.status);
+    throw new ApiError(fallback.error ?? tr("Streaming request failed"), response.status);
   }
 
   const reader = response.body.getReader();

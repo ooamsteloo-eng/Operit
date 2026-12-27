@@ -3,6 +3,13 @@ export const isRussian = typeof navigator !== 'undefined' && /^ru(?:-|$)/i.test(
 export const webLocale = isRussian ? 'ru-RU' : 'zh-CN';
 
 const russian = {
+  "User": "Пользователь",
+  "Prompt": "Запрос",
+  "Response": "Ответ",
+  "Details": "Подробности",
+  "No changes detected": "Изменений нет",
+  "User uploaded content": "Изображение пользователя",
+  "Streaming request failed": "Не удалось получить потоковый ответ",
   "Bearer Token": "Токен Bearer",
   "history_fast_scroll": "Быстрая прокрутка истории",
   "移除": "Убрать",

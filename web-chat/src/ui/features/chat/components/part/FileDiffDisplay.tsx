@@ -1,3 +1,4 @@
+import { isRussian, tr } from '../../../../../locale';
 import { useMemo, useState } from 'react';
 import { ContentDetailDialog } from './DialogComponents';
 import { FileDiffRow } from './XmlCanvasSummaryComponents';
@@ -20,15 +21,15 @@ function buildDiffSummary(diffContent: string) {
   const deletions = diffLines.filter((line) => line.startsWith('-')).length;
 
   if (additions > 0 && deletions > 0) {
-    return `${additions} insertions(+), ${deletions} deletions(-)`;
+    return isRussian ? `Добавлено строк: ${additions}, удалено: ${deletions}` : `${additions} insertions(+), ${deletions} deletions(-)`;
   }
   if (additions > 0) {
-    return `${additions} insertions(+)`;
+    return isRussian ? `Добавлено строк: ${additions}` : `${additions} insertions(+)`;
   }
   if (deletions > 0) {
-    return `${deletions} deletions(-)`;
+    return isRussian ? `Удалено строк: ${deletions}` : `${deletions} deletions(-)`;
   }
-  return 'No changes detected';
+  return tr("No changes detected");
 }
 
 export function FileDiffDisplay({ diff }: { diff: FileDiff }) {
