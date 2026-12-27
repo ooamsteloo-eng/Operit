@@ -39,9 +39,9 @@
     <string name="operit_extra_cancel">[Выполнение отменено пользователем]</string>
     <string name="operit_extra_ready">Всё готово к выполнению задачи.</string>
     <string name="operit_extra_task">Задача: %1$s</string>
-    <string name="operit_extra_max">Лимит шагов: %1$s</string>
-    <string name="operit_extra_virtual">Использование виртуального экрана: %1$s</string>
+    <string name="operit_extra_max">Лимит шагов: %1$d</string>
+    <string name="operit_extra_virtual">Использование виртуального экрана: %1$b</string>
     <string name="operit_extra_fail">[Виртуальный экран] Не удалось создать дисплей для agentId=%1$s.</string>
-    <string name="operit_extra_ok">[Виртуальный экран] Дисплей готов. displayId=%1$s</string>
+    <string name="operit_extra_ok">[Виртуальный экран] Дисплей готов. displayId=%1$d</string>
     <string name="operit_extra_error">Ошибка: %1$s</string>
 </resources>
