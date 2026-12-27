@@ -1151,7 +1151,7 @@ fun ToolPkgComposeDslToolScreen(
                     onSettled?.invoke()
                 },
                 onError = { error ->
-                    errorMessage = "compose_dsl runtime error: $error"
+                    errorMessage = context.getString(R.string.operit_feedback_runtime, error)
                     updateDebugSnapshot(
                         phase = "dispatch_error",
                         parsedRenderResult = renderResult,
@@ -1340,7 +1340,7 @@ fun ToolPkgComposeDslToolScreen(
                 snapshotError = null
             } catch (e: Exception) {
                 renderResult = null
-                errorMessage = "compose_dsl runtime error: ${e.message}"
+                errorMessage = context.getString(R.string.operit_feedback_runtime, e.message.orEmpty())
                 snapshotPhase = "render_exception"
                 snapshotParsedResult = null
                 snapshotError = errorMessage
@@ -1796,7 +1796,7 @@ fun ToolPkgComposeDslDialogHost(
                     onSettled?.invoke()
                 },
                 onError = { error ->
-                    errorMessage = "compose_dsl dialog runtime error: $error"
+                    errorMessage = context.getString(R.string.operit_feedback_dialog, error)
                     AppLogger.e(
                         TAG,
                         "compose_dsl dialog action failed: actionId=$normalizedActionId, error=$error"
@@ -1904,7 +1904,7 @@ fun ToolPkgComposeDslDialogHost(
                 errorMessage = null
             } catch (error: Exception) {
                 renderResult = null
-                errorMessage = "compose_dsl dialog runtime error: ${error.message}"
+                errorMessage = context.getString(R.string.operit_feedback_dialog, error.message.orEmpty())
                 AppLogger.e(TAG, "compose_dsl dialog render failed", error)
             } finally {
                 isLoading = false

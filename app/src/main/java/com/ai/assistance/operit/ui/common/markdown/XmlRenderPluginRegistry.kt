@@ -1,5 +1,6 @@
 package com.ai.assistance.operit.ui.common.markdown
 
+import com.ai.assistance.operit.R
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -408,7 +409,7 @@ object XmlRenderPluginRegistry {
                 },
                 onComplete = {},
                 onError = { error ->
-                    errorMessage = "compose_dsl runtime error: $error"
+                    errorMessage = context.getString(R.string.operit_feedback_runtime, error)
                     AppLogger.e(TAG, "compose_dsl action failed: $error")
                 }
             )
@@ -452,7 +453,7 @@ object XmlRenderPluginRegistry {
                     }
                 },
                 onError = { error ->
-                    errorMessage = "compose_dsl runtime error: $error"
+                    errorMessage = context.getString(R.string.operit_feedback_runtime, error)
                     AppLogger.e(
                         TAG,
                         "xml compose_dsl text input failed: actionId=$normalizedActionId, syncTicket=$syncTicket, error=$error"
@@ -472,7 +473,7 @@ object XmlRenderPluginRegistry {
             }
             val screenPath = result.screenPath.trim()
             if (screenPath.isBlank()) {
-                errorMessage = "compose_dsl screen path is blank"
+                errorMessage = context.getString(R.string.operit_feedback_path)
                 isRenderLoading = false
                 return@LaunchedEffect
             }
@@ -484,7 +485,7 @@ object XmlRenderPluginRegistry {
                     )
                 }
             if (script.isNullOrBlank()) {
-                errorMessage = "compose_dsl screen not found: ${result.containerPackageName}:$screenPath"
+                errorMessage = context.getString(R.string.operit_feedback_screen, result.containerPackageName, screenPath)
                 isRenderLoading = false
                 return@LaunchedEffect
             }

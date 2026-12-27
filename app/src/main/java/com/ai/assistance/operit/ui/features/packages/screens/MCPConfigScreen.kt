@@ -1123,7 +1123,7 @@ fun MCPConfigScreen(
                                     pluginLoadingState.show()
                                     pluginLoadingState.initializeMCPServer(context, lifecycleScope)
                                 } else {
-                                    Toast.makeText(context, "Failed to start plugin loading", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, context.getString(R.string.operit_feedback_start), Toast.LENGTH_SHORT).show()
                                 }
                             }
                         },

@@ -340,7 +340,7 @@ fun SpeechServicesSettingsScreen(
             SpeechServiceFactory.resetInstance()
         } catch (error: Exception) {
             AppLogger.e("SpeechServicesSettings", "Failed to save speech service profile", error)
-            val message = error.message ?: "Failed to save speech service profile"
+            val message = error.message ?: context.getString(R.string.operit_feedback_speech)
             ttsProfileError = message
             sttProfileError = message
         }

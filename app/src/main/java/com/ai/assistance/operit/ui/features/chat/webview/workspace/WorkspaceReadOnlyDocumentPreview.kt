@@ -191,7 +191,7 @@ private fun WorkspacePdfPreview(
         key2 = sourceFile?.lastModified()
     ) {
         value = withContext(Dispatchers.IO) {
-            resolvePdfPreviewState(sourceFile)
+            resolvePdfPreviewState(context, sourceFile)
         }
     }
 
@@ -440,11 +440,11 @@ private fun buildHtmlPreviewState(
     }
 }
 
-private fun resolvePdfPreviewState(sourceFile: File?): WorkspacePdfPreviewState {
+private fun resolvePdfPreviewState(context: android.content.Context, sourceFile: File?): WorkspacePdfPreviewState {
     if (sourceFile == null || !sourceFile.exists()) {
         return WorkspacePdfPreviewState(
             loading = false,
-            errorMessage = "PDF file unavailable"
+            errorMessage = context.getString(R.string.operit_feedback_pdf_missing)
         )
     }
 
@@ -462,7 +462,7 @@ private fun resolvePdfPreviewState(sourceFile: File?): WorkspacePdfPreviewState 
         AppLogger.e(DOCUMENT_PREVIEW_TAG, "Failed to inspect PDF preview", e)
         WorkspacePdfPreviewState(
             loading = false,
-            errorMessage = "Unable to render PDF"
+            errorMessage = context.getString(R.string.operit_feedback_pdf_render)
         )
     }
 }

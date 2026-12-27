@@ -1,5 +1,6 @@
 package com.ai.assistance.operit.ui.features.packages.market
 
+import com.ai.assistance.operit.R
 import android.content.Context
 import com.ai.assistance.operit.data.api.GitHubApiService
 import com.ai.assistance.operit.data.api.GitHubRelease
@@ -263,7 +264,7 @@ class GitHubForgePublishService(
                 ).getOrElse { error ->
                     return@withContext Result.success(
                         PublishAttemptResult.RegistrationFailed(
-                            errorMessage = error.message ?: "Failed to register market entry"
+                            errorMessage = error.message ?: context.getString(R.string.operit_feedback_register)
                         )
                     )
                 }

@@ -59,7 +59,7 @@ internal fun loadToolPkgDesktopWidgetRenderData(
             ?: return ToolPkgDesktopWidgetRenderData(
                 renderRouteId = selection.widget.renderRouteId,
                 renderResult = null,
-                errorMessage = "widget render route not found: ${selection.widget.renderRouteId}"
+                errorMessage = context.getString(R.string.operit_feedback_widget_route, selection.widget.renderRouteId)
             )
 
     val script =
@@ -70,7 +70,7 @@ internal fun loadToolPkgDesktopWidgetRenderData(
             ?: return ToolPkgDesktopWidgetRenderData(
                 renderRouteId = selection.widget.renderRouteId,
                 renderResult = null,
-                errorMessage = "widget render script not found: ${renderRoute.uiModuleId}"
+                errorMessage = context.getString(R.string.operit_feedback_widget_script, renderRoute.uiModuleId)
             )
 
     val screenPath =
@@ -106,7 +106,7 @@ internal fun loadToolPkgDesktopWidgetRenderData(
             return ToolPkgDesktopWidgetRenderData(
                 renderRouteId = selection.widget.renderRouteId,
                 renderResult = null,
-                errorMessage = initialRaw?.toString()?.trim().orEmpty().ifBlank { "invalid widget render result" }
+                errorMessage = initialRaw?.toString()?.trim().orEmpty().ifBlank { context.getString(R.string.operit_feedback_widget_result) }
             )
         }
 

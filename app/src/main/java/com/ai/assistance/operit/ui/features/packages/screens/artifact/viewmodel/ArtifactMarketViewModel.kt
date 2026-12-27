@@ -173,9 +173,9 @@ class ArtifactMarketViewModel(
         viewModelScope.launch {
             try {
                 githubAuth.logout()
-                Toast.makeText(context, "Logged out from GitHub", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.operit_feedback_signed_out), Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
-                _errorMessage.value = e.message ?: "Failed to logout from GitHub"
+                _errorMessage.value = e.message ?: context.getString(R.string.operit_feedback_logout)
                 AppLogger.e(TAG, "Failed to logout from GitHub", e)
             }
         }
@@ -260,7 +260,7 @@ class ArtifactMarketViewModel(
                 },
                 onFailure = { error ->
                     _githubReleaseCatalog.value = null
-                    _githubReleaseCatalogError.value = error.message ?: "Failed to load GitHub Releases"
+                    _githubReleaseCatalogError.value = error.message ?: context.getString(R.string.operit_feedback_releases)
                     AppLogger.e(TAG, "Failed to load GitHub Release catalog", error)
                 }
             )
@@ -333,13 +333,13 @@ class ArtifactMarketViewModel(
                     onFailure = { error ->
                         _publishProgressStage.value = PublishProgressStage.IDLE
                         _publishMessage.value = null
-                        _publishErrorMessage.value = error.message ?: "Failed to update artifact"
+                        _publishErrorMessage.value = error.message ?: context.getString(R.string.operit_feedback_update)
                     }
                 )
             } catch (e: Exception) {
                 _publishProgressStage.value = PublishProgressStage.IDLE
                 _publishMessage.value = null
-                _publishErrorMessage.value = e.message ?: "Failed to update artifact"
+                _publishErrorMessage.value = e.message ?: context.getString(R.string.operit_feedback_update)
                 AppLogger.e(TAG, "Failed to update published artifact", e)
             }
         }
@@ -438,7 +438,7 @@ class ArtifactMarketViewModel(
                     onFailure = { error ->
                         _publishProgressStage.value = PublishProgressStage.IDLE
                         _publishMessage.value = null
-                        _publishErrorMessage.value = formatPublishErrorMessage(error.message ?: "Publish failed")
+                        _publishErrorMessage.value = formatPublishErrorMessage(error.message ?: context.getString(R.string.operit_feedback_publish))
                         AppLogger.e(TAG, "Failed to publish artifact", error)
                     }
                 )
@@ -448,7 +448,7 @@ class ArtifactMarketViewModel(
                 pendingPublishRequest = null
                 _publishProgressStage.value = PublishProgressStage.IDLE
                 _publishMessage.value = null
-                _publishErrorMessage.value = e.message ?: "Failed to publish artifact"
+                _publishErrorMessage.value = e.message ?: context.getString(R.string.operit_feedback_release)
                 AppLogger.e(TAG, "Failed to publish artifact", e)
             }
         }

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="operit_feedback_widget_route">widget render route not found: %1$s</string>
+    <string name="operit_feedback_widget_script">widget render script not found: %1$s</string>
+    <string name="operit_feedback_widget_result">invalid widget render result</string>
+    <string name="operit_feedback_stack">No stack trace available.</string>
+    <string name="operit_feedback_speech">Failed to save speech service profile</string>
+    <string name="operit_feedback_register">Failed to register market entry</string>
+    <string name="operit_feedback_start">Failed to start plugin loading</string>
+    <string name="operit_feedback_deleted">Package deleted successfully.</string>
+    <string name="operit_feedback_manifest">Failed to load market manifest</string>
+    <string name="operit_feedback_list">Failed to load market list</string>
+    <string name="operit_feedback_more">Failed to load more market entries</string>
+    <string name="operit_feedback_news">Failed to load market notifications</string>
+    <string name="operit_feedback_install">Failed to install market entry</string>
+    <string name="operit_feedback_signed_out">Logged out from GitHub</string>
+    <string name="operit_feedback_logout">Failed to logout from GitHub</string>
+    <string name="operit_feedback_releases">Failed to load GitHub Releases</string>
+    <string name="operit_feedback_update">Failed to update artifact</string>
+    <string name="operit_feedback_publish">Publish failed</string>
+    <string name="operit_feedback_release">Failed to publish artifact</string>
+    <string name="operit_feedback_action">Workspace action: %1$s</string>
+    <string name="operit_feedback_failed">Tool execution failed</string>
+    <string name="operit_feedback_pdf_missing">PDF file unavailable</string>
+    <string name="operit_feedback_pdf_render">Unable to render PDF</string>
+    <string name="operit_feedback_runtime">compose_dsl runtime error: %1$s</string>
+    <string name="operit_feedback_dialog">compose_dsl dialog runtime error: %1$s</string>
+    <string name="operit_feedback_path">compose_dsl screen path is blank</string>
+    <string name="operit_feedback_screen">compose_dsl screen not found: %1$s:%2$s</string>
+</resources>

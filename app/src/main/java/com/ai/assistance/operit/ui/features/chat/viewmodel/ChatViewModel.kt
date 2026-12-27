@@ -2766,7 +2766,7 @@ class ChatViewModel(private val context: Context) : ViewModel() {
                 val tool = AITool(
                     name = toolName,
                     parameters = toolParameters,
-                    description = "Workspace action: ${command.label}"
+                    description = context.getString(R.string.operit_feedback_action, command.label)
                 )
 
                 AppLogger.d(TAG, "Executing workspace tool: $toolName with ${toolParameters.size} params")
@@ -2776,7 +2776,7 @@ class ChatViewModel(private val context: Context) : ViewModel() {
                     uiStateDelegate.showErrorMessage(
                         context.getString(
                             R.string.chat_execute_command_failed,
-                            result.error ?: "Tool execution failed"
+                            result.error ?: context.getString(R.string.operit_feedback_failed)
                         )
                     )
                 } else {

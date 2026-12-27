@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="operit_feedback_widget_route">Маршрут отрисовки виджета не найден: %1$s</string>
+    <string name="operit_feedback_widget_script">Скрипт отрисовки виджета не найден: %1$s</string>
+    <string name="operit_feedback_widget_result">Некорректный результат отрисовки виджета</string>
+    <string name="operit_feedback_stack">Трассировка стека недоступна.</string>
+    <string name="operit_feedback_speech">Не удалось сохранить профиль речевого сервиса</string>
+    <string name="operit_feedback_register">Не удалось зарегистрировать материал в магазине</string>
+    <string name="operit_feedback_start">Не удалось начать загрузку плагинов</string>
+    <string name="operit_feedback_deleted">Пакет удалён.</string>
+    <string name="operit_feedback_manifest">Не удалось загрузить манифест магазина</string>
+    <string name="operit_feedback_list">Не удалось загрузить каталог магазина</string>
+    <string name="operit_feedback_more">Не удалось загрузить следующую часть каталога</string>
+    <string name="operit_feedback_news">Не удалось загрузить уведомления магазина</string>
+    <string name="operit_feedback_install">Не удалось установить материал из магазина</string>
+    <string name="operit_feedback_signed_out">Вы вышли из аккаунта GitHub</string>
+    <string name="operit_feedback_logout">Не удалось выйти из аккаунта GitHub</string>
+    <string name="operit_feedback_releases">Не удалось загрузить список релизов GitHub</string>
+    <string name="operit_feedback_update">Не удалось обновить артефакт</string>
+    <string name="operit_feedback_publish">Ошибка публикации</string>
+    <string name="operit_feedback_release">Не удалось опубликовать артефакт</string>
+    <string name="operit_feedback_action">Действие в рабочей области: %1$s</string>
+    <string name="operit_feedback_failed">Не удалось выполнить инструмент</string>
+    <string name="operit_feedback_pdf_missing">PDF-файл недоступен</string>
+    <string name="operit_feedback_pdf_render">Не удалось отобразить PDF</string>
+    <string name="operit_feedback_runtime">Ошибка выполнения compose_dsl: %1$s</string>
+    <string name="operit_feedback_dialog">Ошибка диалога compose_dsl: %1$s</string>
+    <string name="operit_feedback_path">Не указан путь к экрану compose_dsl</string>
+    <string name="operit_feedback_screen">Экран compose_dsl не найден: %1$s:%2$s</string>
+</resources>

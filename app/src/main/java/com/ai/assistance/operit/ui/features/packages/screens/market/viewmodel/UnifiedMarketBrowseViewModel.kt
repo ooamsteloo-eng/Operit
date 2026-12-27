@@ -1,5 +1,6 @@
 package com.ai.assistance.operit.ui.features.packages.screens.market.viewmodel
 
+import com.ai.assistance.operit.R
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -162,7 +163,7 @@ class UnifiedMarketBrowseViewModel(
                     _categories.value = manifest.categories.filter { it.id.isNotBlank() }
                 },
                 onFailure = { error ->
-                    _errorMessage.value = error.message ?: "Failed to load market manifest"
+                    _errorMessage.value = error.message ?: context.getString(R.string.operit_feedback_manifest)
                     AppLogger.e(TAG, "Failed to load market manifest", error)
                 }
             )
@@ -191,7 +192,7 @@ class UnifiedMarketBrowseViewModel(
                     onFailure = { error ->
                         _entries.value = emptyList()
                         _hasMore.value = false
-                        _errorMessage.value = error.message ?: "Failed to load market list"
+                        _errorMessage.value = error.message ?: context.getString(R.string.operit_feedback_list)
                         AppLogger.e(TAG, "Failed to load market list", error)
                     }
                 )
@@ -234,7 +235,7 @@ class UnifiedMarketBrowseViewModel(
                     },
                     onFailure = { error ->
                         _hasMore.value = false
-                        _errorMessage.value = error.message ?: "Failed to load more market entries"
+                        _errorMessage.value = error.message ?: context.getString(R.string.operit_feedback_more)
                         AppLogger.e(TAG, "Failed to load more market entries", error)
                     }
                 )
@@ -251,7 +252,7 @@ class UnifiedMarketBrowseViewModel(
                 marketApiService.getNotifications(limit = 50, offset = 0).fold(
                     onSuccess = { _notifications.value = it },
                     onFailure = { error ->
-                        _errorMessage.value = error.message ?: "Failed to load market notifications"
+                        _errorMessage.value = error.message ?: context.getString(R.string.operit_feedback_news)
                         AppLogger.e(TAG, "Failed to load market notifications", error)
                     }
                 )
@@ -271,7 +272,7 @@ class UnifiedMarketBrowseViewModel(
                     MarketInstallStateStore.update(entryId, stage, progress)
                 }
             } catch (e: Exception) {
-                _errorMessage.value = e.message ?: "Failed to install market entry"
+                _errorMessage.value = e.message ?: context.getString(R.string.operit_feedback_install)
                 AppLogger.e(TAG, "Failed to install market entry ${entry.id}", e)
             } finally {
                 refreshLocalInstallStates(_entries.value)

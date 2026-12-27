@@ -997,7 +997,7 @@ fun PackageManagerScreen(
                                 "Lists refreshed. Available: ${availablePackages.value.keys}, Imported: ${importedPackages.value}"
                             )
                             isLoading = false
-                            snackbarHostState.showSnackbar("Package deleted successfully.")
+                            snackbarHostState.showSnackbar(context.getString(R.string.operit_feedback_deleted))
                         }
                     }
                 )

@@ -63,7 +63,7 @@ class CrashReportActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         CrashRecoveryState.consumePendingCrashReportLaunch(this)
         val stackTrace = ThrowableTextFormatter.truncateText(
-            intent.getStringExtra(EXTRA_STACK_TRACE) ?: "No stack trace available.",
+            intent.getStringExtra(EXTRA_STACK_TRACE) ?: getString(R.string.operit_feedback_stack),
             MAX_CRASH_REPORT_CHARS
         )
 
