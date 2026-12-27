@@ -322,7 +322,7 @@ fun requiresStandaloneArtifactIdUpgrade(runtimePackageId: String): Boolean {
 
 fun validateStandaloneArtifactRuntimePackageId(runtimePackageId: String) {
     require(!requiresStandaloneArtifactIdUpgrade(runtimePackageId)) {
-        "当前包 ID「$runtimePackageId」无法生成稳定的市场项目 ID。请改用包含英文字母或数字的包 ID（可含 -、_、.），再重新发布。"
+        com.ai.assistance.operit.core.application.OperitApplication.instance.getString(com.ai.assistance.operit.R.string.operit_extra_bad_id, runtimePackageId)
     }
 }
 

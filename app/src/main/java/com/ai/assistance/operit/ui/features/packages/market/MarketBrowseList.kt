@@ -318,7 +318,7 @@ private fun MarketBrowseDateHeader(dateLabel: String) {
 private fun resolveMarketUpdatedDateLabel(rawUpdatedAt: String): String {
     val trimmed = rawUpdatedAt.trim()
     if (trimmed.isBlank()) {
-        return "更早"
+        return com.ai.assistance.operit.core.application.OperitApplication.instance.getString(R.string.operit_extra_earlier)
     }
 
     parseMarketUpdatedDate(trimmed)?.let { date ->

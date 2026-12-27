@@ -329,7 +329,7 @@ fun ModelApiSettingsSection(
         try {
             AppLogger.d(
                 TAG,
-                "保存API设置: apiKey=${state.apiKey.take(5)}..., endpoint=${state.apiEndpoint}, model=${state.modelName}, providerType=${state.provider.name}"
+                "保存API设置: model=${state.modelName}, providerType=${state.provider.name}"
             )
             persist(state)
             AppLogger.d(TAG, "API设置保存完成并刷新服务")

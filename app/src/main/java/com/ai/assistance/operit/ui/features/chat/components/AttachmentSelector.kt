@@ -781,7 +781,7 @@ fun PackageSelectorDialog(
                                                     color = MaterialTheme.colorScheme.onSurface
                                             )
                                             Text(
-                                                    text = buildAttachmentPackageSubtitle(option),
+                                                    text = buildAttachmentPackageSubtitle(androidx.compose.ui.platform.LocalContext.current, option),
                                                     style = MaterialTheme.typography.bodySmall,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     maxLines = 2,
@@ -852,11 +852,11 @@ private fun buildAttachmentPackageOptions(
     return options.values.toList()
 }
 
-private fun buildAttachmentPackageSubtitle(option: AttachmentPackageOption): String {
+private fun buildAttachmentPackageSubtitle(context: android.content.Context, option: AttachmentPackageOption): String {
     val typeLabel =
             when (option.kind) {
-                AttachmentPackageKind.PACKAGE -> "包"
-                AttachmentPackageKind.SKILL -> "技能"
+                AttachmentPackageKind.PACKAGE -> context.getString(R.string.operit_extra_package)
+                AttachmentPackageKind.SKILL -> context.getString(R.string.operit_extra_skill)
                 AttachmentPackageKind.MCP -> "MCP"
             }
     return if (option.description.isBlank()) {

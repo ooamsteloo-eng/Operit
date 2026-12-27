@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="operit_extra_open_file">Не удалось открыть выбранный файл</string>
+    <string name="operit_extra_pick_error">Не удалось обработать выбранные данные</string>
+    <string name="operit_extra_no_persist">Долгосрочный доступ к выбранным данным не предоставлен</string>
+    <string name="operit_extra_persist_failed">Не удалось сохранить доступ к выбранным данным</string>
+    <string name="operit_extra_camera_result">Не удалось обработать снимок камеры</string>
+    <string name="operit_extra_camera_file">Не удалось создать файл для снимка камеры</string>
+    <string name="operit_extra_mcp_login">Войдите через GitHub, чтобы публиковать плагины MCP.</string>
+    <string name="operit_extra_empty_workspace">Рабочая область пуста</string>
+    <string name="operit_extra_thinking">💭 Ход рассуждений:</string>
+    <string name="operit_extra_action">🎯 Выполнить действие:</string>
+    <string name="operit_extra_built_in">Встроенный плагин %1$s уже установлен. Перезаписать его нельзя.</string>
+    <string name="operit_extra_replace_failed">Не удалось заменить установленный плагин %1$s.</string>
+    <string name="operit_extra_complete">✅ Задача выполнена: %1$s</string>
+    <string name="operit_extra_bad_id">Не удалось создать постоянный идентификатор в магазине для пакета «%1$s». Укажите идентификатор с латинскими буквами или цифрами. Допускаются дефисы, точки и знаки подчёркивания. Затем повторите публикацию.</string>
+    <string name="operit_extra_earlier">Ранее</string>
+    <string name="operit_extra_comment">Новый комментарий</string>
+    <string name="operit_extra_reply">Ответ на ваш комментарий</string>
+    <string name="operit_extra_approved">Одобрено</string>
+    <string name="operit_extra_rejected">Отклонено</string>
+    <string name="operit_extra_changes">Нужны исправления</string>
+    <string name="operit_extra_curated">В подборке</string>
+    <string name="operit_extra_now">Только что</string>
+    <string name="operit_extra_ago_min">%1$d мин. назад</string>
+    <string name="operit_extra_ago_h">%1$d ч назад</string>
+    <string name="operit_extra_ago_d">%1$d дн. назад</string>
+    <string name="operit_extra_ago_mo">%1$d мес. назад</string>
+    <string name="operit_extra_ago_yr">%1$d г. назад</string>
+    <string name="operit_extra_package">Пакет</string>
+    <string name="operit_extra_skill">Навык</string>
+    <string name="operit_extra_toolkit">Набор инструментов</string>
+    <string name="operit_extra_skill_pack">Пакет навыков</string>
+    <string name="operit_extra_mcp_pack">Пакет MCP</string>
+    <string name="operit_extra_hello">Привет</string>
+    <string name="operit_extra_init">Запуск агента…</string>
+    <string name="operit_extra_display">[Виртуальный экран] Подготовка дисплея Shower…</string>
+    <string name="operit_extra_server">[Виртуальный экран] Не удалось запустить сервер Shower.</string>
+    <string name="operit_extra_cancel">[Выполнение отменено пользователем]</string>
+    <string name="operit_extra_ready">Всё готово к выполнению задачи.</string>
+    <string name="operit_extra_task">Задача: %1$s</string>
+    <string name="operit_extra_max">Лимит шагов: %1$s</string>
+    <string name="operit_extra_virtual">Использование виртуального экрана: %1$s</string>
+    <string name="operit_extra_fail">[Виртуальный экран] Не удалось создать дисплей для agentId=%1$s.</string>
+    <string name="operit_extra_ok">[Виртуальный экран] Дисплей готов. displayId=%1$s</string>
+    <string name="operit_extra_error">Ошибка: %1$s</string>
+</resources>

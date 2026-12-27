@@ -1,5 +1,6 @@
 package com.ai.assistance.operit.ui.features.toolbox.screens.autoglm
 
+import com.ai.assistance.operit.R
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -39,7 +40,7 @@ class AutoGlmViewModel(private val context: Context) : ViewModel() {
 
     private val sessionAgentId: String = java.util.UUID.randomUUID().toString().take(8)
 
-    private val _uiState = MutableStateFlow(AutoGlmUiState())
+    private val _uiState = MutableStateFlow(AutoGlmUiState(log = context.getString(R.string.operit_extra_ready)))
     val uiState: StateFlow<AutoGlmUiState> = _uiState.asStateFlow()
 
     fun executeTask(task: String, useVirtualScreen: Boolean = false) {
@@ -49,13 +50,13 @@ class AutoGlmViewModel(private val context: Context) : ViewModel() {
 
         executionJob = viewModelScope.launch {
             val logBuilder = StringBuilder()
-            appendWithTimestamp(logBuilder, "Initializing agent...")
+            appendWithTimestamp(logBuilder, context.getString(R.string.operit_extra_init))
             _uiState.value = AutoGlmUiState(isLoading = true, log = logBuilder.toString().trimEnd())
 
             try {
                 val agentIdForRun = if (useVirtualScreen) sessionAgentId else "default"
                 if (useVirtualScreen) {
-                    appendWithTimestamp(logBuilder, "[VirtualScreen] Ensuring Shower virtual display...")
+                    appendWithTimestamp(logBuilder, context.getString(R.string.operit_extra_display))
                     _uiState.value = AutoGlmUiState(isLoading = true, log = logBuilder.toString().trimEnd())
 
                     val okServer = try {
@@ -65,7 +66,7 @@ class AutoGlmViewModel(private val context: Context) : ViewModel() {
                     }
 
                     if (!okServer) {
-                        appendWithTimestamp(logBuilder, "[VirtualScreen] Failed to start Shower server.")
+                        appendWithTimestamp(logBuilder, context.getString(R.string.operit_extra_server))
                         _uiState.value = AutoGlmUiState(
                             isLoading = false,
                             log = logBuilder.toString().trimEnd()
@@ -91,7 +92,7 @@ class AutoGlmViewModel(private val context: Context) : ViewModel() {
                     }
 
                     if (!okDisplay || displayId == null) {
-                        appendWithTimestamp(logBuilder, "[VirtualScreen] Failed to create virtual display for agentId=$agentIdForRun.")
+                        appendWithTimestamp(logBuilder, context.getString(R.string.operit_extra_fail, agentIdForRun))
                         _uiState.value = AutoGlmUiState(
                             isLoading = false,
                             log = logBuilder.toString().trimEnd()
@@ -99,7 +100,7 @@ class AutoGlmViewModel(private val context: Context) : ViewModel() {
                         return@launch
                     }
 
-                    appendWithTimestamp(logBuilder, "[VirtualScreen] Virtual display ready. displayId=$displayId")
+                    appendWithTimestamp(logBuilder, context.getString(R.string.operit_extra_ok, displayId))
                     _uiState.value = AutoGlmUiState(isLoading = true, log = logBuilder.toString().trimEnd())
                 }
 
@@ -128,9 +129,9 @@ class AutoGlmViewModel(private val context: Context) : ViewModel() {
 
                 // Header section，尽量贴近官方 CLI
                 appendWithTimestamp(logBuilder, "==================================================")
-                appendWithTimestamp(logBuilder, "Task: $task")
-                appendWithTimestamp(logBuilder, "Max Steps: ${agentConfig.maxSteps}")
-                appendWithTimestamp(logBuilder, "Use Virtual Screen: $useVirtualScreen")
+                appendWithTimestamp(logBuilder, context.getString(R.string.operit_extra_task, task))
+                appendWithTimestamp(logBuilder, context.getString(R.string.operit_extra_max, agentConfig.maxSteps))
+                appendWithTimestamp(logBuilder, context.getString(R.string.operit_extra_virtual, useVirtualScreen))
                 appendWithTimestamp(logBuilder, "==================================================")
                 appendWithTimestamp(logBuilder, "")
 
@@ -169,7 +170,7 @@ class AutoGlmViewModel(private val context: Context) : ViewModel() {
 
                     val finalLines = finalMessage.lines()
                     if (finalLines.isNotEmpty()) {
-                        appendFinal("✅ 任务完成: ${finalLines.first().trim()}")
+                        appendFinal(context.getString(R.string.operit_extra_complete, finalLines.first().trim()))
                         finalLines.drop(1).forEach { line ->
                             if (line.isNotBlank()) {
                                 appendFinal(line.trim())
@@ -185,14 +186,14 @@ class AutoGlmViewModel(private val context: Context) : ViewModel() {
 
             } catch (e: Exception) {
                 AppLogger.e("AutoGlmViewModel", "Error executing task", e)
-                _uiState.value = AutoGlmUiState(isLoading = false, log = "Error: ${e.message}")
+                _uiState.value = AutoGlmUiState(isLoading = false, log = context.getString(R.string.operit_extra_error, e.message.orEmpty()))
             }
         }
     }
 
     fun cancelTask() {
         executionJob?.cancel()
-        _uiState.value = AutoGlmUiState(isLoading = false, log = _uiState.value.log + "[Execution Cancelled by User]")
+        _uiState.value = AutoGlmUiState(isLoading = false, log = _uiState.value.log + context.getString(R.string.operit_extra_cancel))
     }
 
     private fun buildUiAutomationSystemPrompt(): String {
@@ -231,7 +232,7 @@ class AutoGlmViewModel(private val context: Context) : ViewModel() {
 
         // 💭 思考过程
         stepResult.thinking?.takeIf { it.isNotBlank() }?.let { thinking ->
-            append("💭 思考过程:")
+            append(context.getString(R.string.operit_extra_thinking))
             append("--------------------------------------------------")
             thinking.trim().lines().forEach { line ->
                 if (line.isNotBlank()) {
@@ -243,7 +244,7 @@ class AutoGlmViewModel(private val context: Context) : ViewModel() {
         // 🎯 执行动作
         stepResult.action?.let { action ->
             append("--------------------------------------------------")
-            append("🎯 执行动作:")
+            append(context.getString(R.string.operit_extra_action))
 
             val jsonLines = mutableListOf<String>()
             action.actionName?.let { name ->
@@ -295,5 +296,5 @@ class AutoGlmViewModel(private val context: Context) : ViewModel() {
 
 data class AutoGlmUiState(
     val isLoading: Boolean = false,
-    val log: String = "Ready to execute task."
+    val log: String = ""
 )

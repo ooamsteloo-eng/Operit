@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="operit_extra_open_file">无法打开所选文件</string>
+    <string name="operit_extra_pick_error">处理所选内容失败</string>
+    <string name="operit_extra_no_persist">所选内容未授予可保留的访问权限</string>
+    <string name="operit_extra_persist_failed">无法保留所选内容的访问权限</string>
+    <string name="operit_extra_camera_result">处理相机拍摄结果失败</string>
+    <string name="operit_extra_camera_file">无法创建相机拍摄文件</string>
+    <string name="operit_extra_mcp_login">GitHub 登录后才能发布 MCP。</string>
+    <string name="operit_extra_empty_workspace">工作区为空</string>
+    <string name="operit_extra_thinking">💭 思考过程:</string>
+    <string name="operit_extra_action">🎯 执行动作:</string>
+    <string name="operit_extra_built_in">本地已安装同名内置插件 `%1$s`，不能直接覆盖。</string>
+    <string name="operit_extra_replace_failed">替换已安装插件 `%1$s` 失败。</string>
+    <string name="operit_extra_complete">✅ 任务完成: %1$s</string>
+    <string name="operit_extra_bad_id">当前包 ID「%1$s」无法生成稳定的市场项目 ID。请改用包含英文字母或数字的包 ID（可含 -、_、.），再重新发布。</string>
+    <string name="operit_extra_earlier">更早</string>
+    <string name="operit_extra_comment">新评论</string>
+    <string name="operit_extra_reply">回复了你的评论</string>
+    <string name="operit_extra_approved">已通过审核</string>
+    <string name="operit_extra_rejected">未通过审核</string>
+    <string name="operit_extra_changes">需要修改</string>
+    <string name="operit_extra_curated">入选精选</string>
+    <string name="operit_extra_now">刚刚</string>
+    <string name="operit_extra_ago_min">%1$d 分钟前</string>
+    <string name="operit_extra_ago_h">%1$d 小时前</string>
+    <string name="operit_extra_ago_d">%1$d 天前</string>
+    <string name="operit_extra_ago_mo">%1$d 个月前</string>
+    <string name="operit_extra_ago_yr">%1$d 年前</string>
+    <string name="operit_extra_package">包</string>
+    <string name="operit_extra_skill">技能</string>
+    <string name="operit_extra_toolkit">工具包</string>
+    <string name="operit_extra_skill_pack">Skill 包</string>
+    <string name="operit_extra_mcp_pack">MCP 包</string>
+    <string name="operit_extra_hello">你好</string>
+    <string name="operit_extra_init">Initializing agent...</string>
+    <string name="operit_extra_display">[VirtualScreen] Ensuring Shower virtual display...</string>
+    <string name="operit_extra_server">[VirtualScreen] Failed to start Shower server.</string>
+    <string name="operit_extra_cancel">[Execution Cancelled by User]</string>
+    <string name="operit_extra_ready">Ready to execute task.</string>
+    <string name="operit_extra_task">Task: %1$s</string>
+    <string name="operit_extra_max">Max Steps: %1$s</string>
+    <string name="operit_extra_virtual">Use Virtual Screen: %1$s</string>
+    <string name="operit_extra_fail">[VirtualScreen] Failed to create virtual display for agentId=%1$s.</string>
+    <string name="operit_extra_ok">[VirtualScreen] Virtual display ready. displayId=%1$s</string>
+    <string name="operit_extra_error">Error: %1$s</string>
+</resources>

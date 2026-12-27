@@ -268,7 +268,7 @@ fun MentionSuggestionPanel(
                                 icon = Icons.Default.AutoAwesome,
                                 iconTint = mentionPackageColor(suggestion.kind, colors),
                                 title = suggestion.title,
-                                subtitle = buildMentionPackageSubtitle(suggestion),
+                                subtitle = buildMentionPackageSubtitle(androidx.compose.ui.platform.LocalContext.current, suggestion),
                                 onClick = { onPackageSelected(suggestion.packageName) },
                             )
                         }
@@ -608,12 +608,12 @@ private fun buildMentionPackageOptions(
     return options.values.toList()
 }
 
-private fun buildMentionPackageSubtitle(suggestion: MentionPackageSuggestion): String {
+private fun buildMentionPackageSubtitle(context: android.content.Context, suggestion: MentionPackageSuggestion): String {
     val typeLabel =
         when (suggestion.kind) {
-            MentionPackageKind.PACKAGE -> "工具包"
-            MentionPackageKind.SKILL -> "Skill 包"
-            MentionPackageKind.MCP -> "MCP 包"
+            MentionPackageKind.PACKAGE -> context.getString(R.string.operit_extra_toolkit)
+            MentionPackageKind.SKILL -> context.getString(R.string.operit_extra_skill_pack)
+            MentionPackageKind.MCP -> context.getString(R.string.operit_extra_mcp_pack)
         }
 
     val metaParts = buildList {
