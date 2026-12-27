@@ -51,14 +51,14 @@ fun AvatarPicker(
             if (avatarUri != null) {
                 Image(
                     painter = rememberAsyncImagePainter(model = Uri.parse(avatarUri)),
-                    contentDescription = "$label Avatar",
+                    contentDescription = "$label — ${stringResource(R.string.character_card_avatar)}",
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
                 )
             } else {
                 Icon(
                     imageVector = Icons.Default.Person,
-                    contentDescription = "Default Avatar",
+                    contentDescription = stringResource(R.string.character_card_default_avatar),
                     modifier = Modifier.size(35.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -74,7 +74,7 @@ fun AvatarPicker(
         ) {
             Icon(
                 imageVector = Icons.Default.Refresh, 
-                contentDescription = "Reset Avatar", 
+                contentDescription = stringResource(R.string.avatar_reset),
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(3.dp))

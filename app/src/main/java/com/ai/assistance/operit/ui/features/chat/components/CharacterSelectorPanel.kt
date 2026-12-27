@@ -350,14 +350,14 @@ fun CharacterItem(
                 if (avatarUri != null) {
                     Image(
                         painter = rememberAsyncImagePainter(model = Uri.parse(avatarUri)),
-                        contentDescription = "Avatar",
+                        contentDescription = stringResource(R.string.character_card_avatar),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop
                     )
                 } else {
                     Icon(
                         Icons.Rounded.Person,
-                        contentDescription = "Character Avatar",
+                        contentDescription = stringResource(R.string.character_avatar),
                         modifier = Modifier.size(18.dp),
                         tint = MaterialTheme.colorScheme.onSecondaryContainer
                     )
@@ -398,7 +398,7 @@ fun CharacterItem(
                 Spacer(modifier = Modifier.width(6.dp))
                 Icon(
                     Icons.Rounded.Check,
-                    contentDescription = "Selected",
+                    contentDescription = stringResource(R.string.selected_desc),
                     modifier = Modifier.size(16.dp),
                     tint = MaterialTheme.colorScheme.primary
                 )
@@ -471,14 +471,14 @@ fun CharacterGroupItem(
                 if (displayAvatarUri != null) {
                     Image(
                         painter = rememberAsyncImagePainter(model = Uri.parse(displayAvatarUri)),
-                        contentDescription = "Group Avatar",
+                        contentDescription = stringResource(R.string.character_group_avatar),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop
                     )
                 } else {
                     Icon(
                         Icons.Rounded.Groups,
-                        contentDescription = "Group Avatar",
+                        contentDescription = stringResource(R.string.character_group_avatar),
                         modifier = Modifier.size(18.dp),
                         tint = MaterialTheme.colorScheme.onSecondaryContainer
                     )
@@ -511,7 +511,7 @@ fun CharacterGroupItem(
                 Spacer(modifier = Modifier.width(6.dp))
                 Icon(
                     Icons.Rounded.Check,
-                    contentDescription = "Selected",
+                    contentDescription = stringResource(R.string.selected_desc),
                     modifier = Modifier.size(16.dp),
                     tint = MaterialTheme.colorScheme.primary
                 )

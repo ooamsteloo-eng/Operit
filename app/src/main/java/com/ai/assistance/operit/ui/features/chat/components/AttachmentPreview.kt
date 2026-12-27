@@ -31,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import com.ai.assistance.operit.R
 import com.ai.assistance.operit.data.model.AttachmentInfo
 import com.ai.assistance.operit.ui.features.chat.attachments.AttachmentUtils
@@ -125,7 +126,7 @@ private fun AttachmentItem(attachment: AttachmentInfo, onRemove: () -> Unit, onI
             IconButton(onClick = onRemove, modifier = Modifier.size(24.dp)) {
                 Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Remove attachment",
+                        contentDescription = stringResource(R.string.remove_attachment),
                         tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(16.dp)
                 )
