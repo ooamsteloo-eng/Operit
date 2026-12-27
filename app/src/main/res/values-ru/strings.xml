@@ -7361,6 +7361,56 @@
     <string name="terminal_error_create_session">Ошибка создания или получения сеанса терминала: %1$s</string>
     <string name="terminal_error_session_not_exist">Сеанс терминала \'%1$s\' не существует или закрыт</string>
     <string name="terminal_error_command_non_zero_exit">Команда терминала завершилась с ненулевым кодом (exitCode=%1$d)</string>
+    <string name="terminal_error_hidden_command_non_zero_exit">Команда скрытого терминала завершилась с ненулевым кодом (exitCode=%1$d)</string>
+    <string name="terminal_error_execute_hidden_command">Ошибка выполнения команды в скрытом терминале: %1$s</string>
+    <string name="terminal_session_closed">Сеанс терминала \'%1$s\' закрыт.</string>
+    <string name="terminal_error_close_session">Не удалось закрыть сеанс терминала \'%1$s\': %2$s</string>
+    <string name="terminal_error_missing_input_or_control">Укажите хотя бы один параметр: input или control</string>
+    <string name="terminal_error_ctrl_input_single_char">При control=ctrl параметр input должен содержать ровно один символ</string>
+    <string name="terminal_error_input_with_reason">Ошибка передачи ввода сеансу терминала: %1$s</string>
+    <string name="terminal_error_get_screen">Не удалось прочитать содержимое текущего экрана терминала: %1$s</string>
+    <string name="terminal_input_sent">Ввод передан сеансу терминала \'%1$s\' (acceptedChars=%2$d)</string>
+    <string name="openai_stt_error_url_not_set">Адрес OpenAI STT не задан. Введите полный адрес API, например https://api.openai.com/v1/audio/transcriptions.</string>
+    <string name="openai_stt_error_url_invalid_scheme">Адрес OpenAI STT должен начинаться с http:// или https://.</string>
+    <string name="openai_stt_error_url_invalid_path">Адрес OpenAI STT должен содержать полный путь /v1/audio/transcriptions.</string>
+    <string name="openai_stt_error_api_key_not_set">Укажите ключ API OpenAI STT в настройках.</string>
+    <string name="openai_stt_error_model_not_set">Укажите в настройках модель OpenAI STT, например whisper-1 или gpt-4o-mini-transcribe.</string>
+    <string name="openai_tts_error_url_not_set">Адрес OpenAI TTS не задан. Введите полный адрес API, например https://xxx/v1/audio/speech.</string>
+    <string name="openai_tts_error_url_invalid_scheme">Адрес OpenAI TTS должен начинаться с http:// или https://.</string>
+    <string name="openai_tts_error_url_invalid_path">Адрес OpenAI TTS должен содержать полный путь /v1/audio/speech.</string>
+    <string name="openai_tts_error_api_key_not_set">Укажите ключ API в настройках.</string>
+    <string name="openai_tts_error_model_not_set">Укажите в настройках модель OpenAI TTS, например tts-1.</string>
+    <string name="openai_tts_error_voice_not_set">Укажите в настройках голос OpenAI TTS, например alloy.</string>
+    <string name="openai_tts_error_init_failed">Непредвиденная ошибка запуска сервиса синтеза речи OpenAI</string>
+    <string name="minimax_tts_error_api_key_not_set">Укажите ключ API MiniMax в настройках.</string>
+    <string name="minimax_tts_error_url_invalid_scheme">Адрес MiniMax TTS должен начинаться с http:// или https://.</string>
+    <string name="minimax_tts_error_init_failed">Непредвиденная ошибка запуска сервиса синтеза речи MiniMax</string>
+    <string name="minimax_tts_error_audio_url_missing">В ответе MiniMax TTS нет ссылки для загрузки в поле data.audio</string>
+    <string name="minimax_tts_error_audio_download_empty">При загрузке аудио MiniMax TTS получен ответ с пустым телом</string>
+    <string name="mimo_tts_error_api_key_not_set">Укажите ключ API MiMo в настройках.</string>
+    <string name="openai_realtime_tts_error_url_not_set">Адрес WebSocket для OpenAI Realtime не задан. Введите полный адрес, например wss://api.openai.com/v1/realtime.</string>
+    <string name="openai_realtime_tts_error_url_invalid_scheme">Адрес WebSocket для OpenAI Realtime должен начинаться с ws:// или wss://.</string>
+    <string name="openai_realtime_tts_error_api_key_not_set">Укажите ключ API OpenAI Realtime в настройках.</string>
+    <string name="openai_realtime_tts_error_model_not_set">Укажите в настройках модель OpenAI Realtime, например gpt-realtime.</string>
+    <string name="openai_realtime_tts_error_voice_not_set">Укажите в настройках голос OpenAI Realtime, например alloy.</string>
+    <string name="openai_realtime_tts_error_init_failed">Непредвиденная ошибка запуска сервиса синтеза речи OpenAI Realtime</string>
+    <string name="openai_realtime_tts_error_send_failed">Не удалось отправить сообщение в OpenAI Realtime через WebSocket</string>
+    <string name="openai_realtime_tts_error_empty_audio">OpenAI Realtime не вернул аудио, пригодное для воспроизведения</string>
+    <string name="vits_tts_error_package_path_not_set">Путь к пакету синтеза речи VITS/Piper не задан. Укажите локальный .zip с моделью или путь к папке с распакованной моделью.</string>
+    <string name="vits_tts_error_package_file_not_found">Файл пакета синтеза речи VITS/Piper не найден: %1$s</string>
+    <string name="vits_tts_error_package_path_invalid">Неверный путь к пакету синтеза речи VITS/Piper. Поддерживаются только файлы .zip и папки: %1$s</string>
+    <string name="vits_tts_error_package_path_unsafe">Пути в пакете синтеза речи VITS/Piper должны указывать на файлы внутри пакета: %1$s</string>
+    <string name="vits_tts_error_package_zip_entry_unsafe">В пакете синтеза речи VITS/Piper обнаружен небезопасный путь: %1$s</string>
+    <string name="vits_tts_error_package_model_not_found">В пакете синтеза речи VITS/Piper не найден файл модели .onnx.</string>
+    <string name="vits_tts_error_package_model_ambiguous">В пакете синтеза речи VITS/Piper несколько моделей .onnx. Укажите model_path в манифесте или параметрах: %1$s</string>
+    <string name="vits_tts_error_package_config_not_found">В пакете синтеза речи VITS/Piper не найден распознаваемый файл конфигурации JSON.</string>
+    <string name="vits_tts_error_package_config_ambiguous">В пакете синтеза речи VITS/Piper несколько файлов конфигурации JSON. Укажите config_path в манифесте или параметрах: %1$s</string>
+    <string name="vits_tts_error_package_lexicon_ambiguous">В пакете синтеза речи VITS/Piper несколько файлов lexicon.txt. Укажите lexicon_path в манифесте или параметрах: %1$s</string>
+    <string name="vits_tts_error_config_parse_failed">Не удалось разобрать файл конфигурации синтеза речи VITS/Piper</string>
+    <string name="vits_tts_error_sample_rate_not_set">Не задана частота дискретизации VITS/Piper. Укажите sample_rate в конфигурации JSON или параметрах.</string>
+    <string name="vits_tts_error_init_failed">Непредвиденная ошибка запуска сервиса синтеза речи VITS/Piper</string>
+    <string name="vits_tts_error_output_empty">Сервис VITS/Piper не вернул аудио, пригодное для воспроизведения</string>
+    <string name="vits_tts_error_output_unsupported">Формат вывода VITS/Piper не поддерживается. Допустимы только тензоры float/PCM.</string>
     <plurals name="chat_delete_selected_messages_confirm">
         <item quantity="one">Удалить %1$d выбранное сообщение? Это действие нельзя отменить.</item>
         <item quantity="few">Удалить %1$d выбранных сообщения? Это действие нельзя отменить.</item>
