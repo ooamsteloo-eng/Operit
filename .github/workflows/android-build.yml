@@ -306,3 +306,39 @@ jobs:
           }
           GRADLE
           ./gradlew :app:testDebugUnitTest :app:lintDebug --continue --no-daemon --max-workers=2 --init-script "$RUNNER_TEMP/operit-test-logging.gradle"
+
+      - name: Summarize and encrypt lint diagnostics
+        if: always() && github.ref == 'refs/heads/feat/russian-localization' && github.repository == 'ooamsteloo-eng/Operit'
+        shell: bash
+        run: |
+          set -euo pipefail
+          report=app/build/reports/lint-results-debug.xml
+          if [[ ! -s "$report" ]]; then
+            echo 'No lint XML was generated.'
+            exit 0
+          fi
+          python3 - "$report" <<'PY'
+          from collections import Counter
+          import sys, xml.etree.ElementTree as ET
+          errors = Counter()
+          for issue in ET.parse(sys.argv[1]).getroot().findall("issue"):
+              if issue.attrib.get("severity") in ("Error", "Fatal"):
+                  errors[issue.attrib.get("id", "unknown")] += 1
+          print("Lint error categories:", dict(errors.most_common()))
+          PY
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          gpg --batch --import ci/operit-private-debug-public.asc
+          mkdir -p private-lint-output
+          gpg --batch --yes --trust-model always \
+              --recipient 76659A17799DA2FA0E00728A51146776A90F475A \
+              --output private-lint-output/lint-results-debug.xml.gpg --encrypt "$report"
+
+      - name: Upload encrypted lint diagnostics
+        if: always() && github.ref == 'refs/heads/feat/russian-localization' && github.repository == 'ooamsteloo-eng/Operit'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: operit-private-lint-${{ github.run_number }}
+          path: private-lint-output/*.gpg
+          if-no-files-found: warn
+          retention-days: 3

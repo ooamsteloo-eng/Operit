@@ -73,6 +73,13 @@ open class OpenAIResponsesProvider(
 
         applyResponsesReasoningEffort(context, jsonObject, enableThinking)
 
+        // Codex Astra rejects "none" even when the user disables thinking.
+        // Normalize the completed wire request after configurable reasoning rules,
+        // including older saved configurations that still emit the generic value.
+        if (responsesProviderType == ApiProviderType.OPENAI_CODEX) {
+            CodexRequiredReasoning.normalize(jsonObject)
+        }
+
         val logJson = JSONObject(jsonObject.toString())
         if (logJson.has("tools")) {
             val toolsArray = logJson.getJSONArray("tools")
