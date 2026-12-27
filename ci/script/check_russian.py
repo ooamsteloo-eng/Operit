@@ -13,8 +13,8 @@ CYR = re.compile('[А-Яа-яЁё]')
 HAN = re.compile('[一-鿿]')
 
 
-def strings(locale):
-    root = ET.parse(ROOT / 'res' / ('values' + locale) / 'strings.xml')
+def strings(locale, filename='strings.xml'):
+    root = ET.parse(ROOT / 'res' / ('values' + locale) / filename)
     result = {}
     for element in root.findall('string'):
         key = element.attrib['name']
@@ -41,6 +41,23 @@ def invariants():
     if len(keys) != len(set(keys)):
         raise ValueError('Duplicate invariant key')
     return catalog, set(keys) - set(catalog['voice']) - set(catalog['date'])
+
+
+def extra_strings(source, errors):
+    seen = set(source)
+    for file in sorted((ROOT / 'res/values-ru').glob('*.xml')):
+        if file.name == 'strings.xml':
+            continue
+        base, en, ru = [strings(locale, file.name)[0] for locale in ('', '-en', '-ru')]
+        errors.extend(sorted(seen.intersection(base)))
+        seen.update(base)
+        errors.extend(sorted((base.keys() ^ ru.keys()) | (base.keys() ^ en.keys())))
+        for key in base.keys() & en.keys() & ru.keys():
+            if not CYR.search(ru[key]) or HAN.search(ru[key]) or ru[key] == en[key]:
+                errors.append(key)
+            if any(Counter(TOKEN.findall(base[key])) != Counter(TOKEN.findall(v)) for v in (ru[key], en[key])):
+                errors.append(key)
+        print(file.name, len(ru), '/', len(base))
 
 
 def main():
@@ -92,6 +109,7 @@ def main():
             errors.append(key)
         elif any(Counter(TOKEN.findall(i.text or '')) != expected for i in items):
             errors.append(key)
+    extra_strings(source, errors)
     if args.missing:
         print('\n'.join(sorted(missing)))
     if args.scan_ui:
