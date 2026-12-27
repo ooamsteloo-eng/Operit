@@ -1,5 +1,7 @@
 package com.ai.assistance.operit.ui.features.chat.components.style.cursor
 
+import com.ai.assistance.operit.R
+import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -135,7 +137,7 @@ fun AiMessageComposable(
         ) {
             // 左侧：Response标题
             Text(
-                text = "Response",
+                text = stringResource(R.string.operit_ui_response),
                 style = MaterialTheme.typography.labelSmall,
                 color = textColor.copy(alpha = 0.7f)
             )

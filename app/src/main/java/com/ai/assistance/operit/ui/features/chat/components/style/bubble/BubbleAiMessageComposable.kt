@@ -1,5 +1,7 @@
 package com.ai.assistance.operit.ui.features.chat.components.style.bubble
 
+import com.ai.assistance.operit.R
+import androidx.compose.ui.res.stringResource
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
@@ -302,14 +304,14 @@ fun BubbleAiMessageComposable(
                         if (!aiAvatarUri.isNullOrEmpty()) {
                             Image(
                                 painter = rememberAsyncImagePainter(model = Uri.parse(aiAvatarUri)),
-                                contentDescription = "AI Avatar",
+                                contentDescription = stringResource(R.string.operit_ui_ai_avatar),
                                 modifier = avatarModifier,
                                 contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                             )
                         } else {
                             Icon(
                                 imageVector = Icons.Default.Assistant,
-                                contentDescription = "AI Avatar",
+                                contentDescription = stringResource(R.string.operit_ui_ai_avatar),
                                 modifier = avatarModifier,
                                 tint = MaterialTheme.colorScheme.secondary,
                             )
@@ -350,7 +352,7 @@ fun BubbleAiMessageComposable(
                 if (imageUrl != null) {
                     AsyncImage(
                         model = Uri.parse(imageUrl),
-                        contentDescription = "Image from AI",
+                        contentDescription = stringResource(R.string.operit_ui_ai_image),
                         modifier = Modifier
                             .widthIn(max = maxBubbleWidth)
                             .heightIn(max = 80.dp)
@@ -492,14 +494,14 @@ fun BubbleAiMessageComposable(
             if (!aiAvatarUri.isNullOrEmpty()) {
                 Image(
                     painter = rememberAsyncImagePainter(model = Uri.parse(aiAvatarUri)),
-                    contentDescription = "AI Avatar",
+                    contentDescription = stringResource(R.string.operit_ui_ai_avatar),
                     modifier = avatarModifier,
                     contentScale = androidx.compose.ui.layout.ContentScale.Crop
                 )
             } else {
                 Icon(
                     imageVector = Icons.Default.Assistant,
-                    contentDescription = "AI Avatar",
+                    contentDescription = stringResource(R.string.operit_ui_ai_avatar),
                     modifier = avatarModifier,
                     tint = MaterialTheme.colorScheme.secondary
                 )
@@ -554,7 +556,7 @@ fun BubbleAiMessageComposable(
                 if (imageUrl != null) {
                     AsyncImage(
                         model = Uri.parse(imageUrl),
-                        contentDescription = "Image from AI",
+                        contentDescription = stringResource(R.string.operit_ui_ai_image),
                         modifier = Modifier
                             .widthIn(max = maxBubbleWidth)
                             .heightIn(max = 80.dp)

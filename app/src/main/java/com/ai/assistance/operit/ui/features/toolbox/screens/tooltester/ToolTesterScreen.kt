@@ -1,5 +1,6 @@
 package com.ai.assistance.operit.ui.features.toolbox.screens.tooltester
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -244,7 +245,7 @@ fun ToolDetailsSheet(
                 TestStatus.RUNNING -> Icons.Default.HourglassTop to MaterialTheme.colorScheme.tertiary
                 null -> Icons.Outlined.HelpOutline to MaterialTheme.colorScheme.onSurfaceVariant
             }
-            Icon(icon, contentDescription = "Status", tint = color, modifier = Modifier.size(32.dp))
+            Icon(icon, contentDescription = stringResource(R.string.operit_ui_status), tint = color, modifier = Modifier.size(32.dp))
             Column {
                 Text(toolTest.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 Text(toolTest.id, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

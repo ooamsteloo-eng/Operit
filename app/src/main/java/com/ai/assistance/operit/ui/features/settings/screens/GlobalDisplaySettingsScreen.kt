@@ -634,7 +634,7 @@ fun GlobalDisplaySettingsScreen(
                                 displayPreferencesManager.saveDisplaySettings(virtualDisplayBitrateKbps = 1500)
                             }
                         },
-                        label = { Text("1.5 Mbps") }
+                        label = { Text(stringResource(R.string.operit_ui_bitrate, java.text.NumberFormat.getNumberInstance(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]).format(1.5))) }
                     )
                     FilterChip(
                         selected = virtualDisplayBitrateKbps == 3000,
@@ -643,7 +643,7 @@ fun GlobalDisplaySettingsScreen(
                                 displayPreferencesManager.saveDisplaySettings(virtualDisplayBitrateKbps = 3000)
                             }
                         },
-                        label = { Text("3 Mbps") }
+                        label = { Text(stringResource(R.string.operit_ui_bitrate, "3")) }
                     )
                     FilterChip(
                         selected = virtualDisplayBitrateKbps == 5000,
@@ -652,7 +652,7 @@ fun GlobalDisplaySettingsScreen(
                                 displayPreferencesManager.saveDisplaySettings(virtualDisplayBitrateKbps = 5000)
                             }
                         },
-                        label = { Text("5 Mbps") }
+                        label = { Text(stringResource(R.string.operit_ui_bitrate, "5")) }
                     )
                     FilterChip(
                         selected = virtualDisplayBitrateKbps == 10000,
@@ -661,7 +661,7 @@ fun GlobalDisplaySettingsScreen(
                                 displayPreferencesManager.saveDisplaySettings(virtualDisplayBitrateKbps = 10000)
                             }
                         },
-                        label = { Text("10 Mbps") }
+                        label = { Text(stringResource(R.string.operit_ui_bitrate, "10")) }
                     )
                     FilterChip(
                         selected = virtualDisplayBitrateKbps == 20000,
@@ -670,7 +670,7 @@ fun GlobalDisplaySettingsScreen(
                                 displayPreferencesManager.saveDisplaySettings(virtualDisplayBitrateKbps = 20000)
                             }
                         },
-                        label = { Text("20 Mbps") }
+                        label = { Text(stringResource(R.string.operit_ui_bitrate, "20")) }
                     )
                 }
             }

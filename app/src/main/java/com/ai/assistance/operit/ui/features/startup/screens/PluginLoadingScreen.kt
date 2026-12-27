@@ -240,7 +240,7 @@ private fun ExpandedLoadingView(
             IconButton(onClick = onCollapse, modifier = Modifier
                 .align(Alignment.TopStart)
                 .padding(0.dp)) {
-                Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Collapse")
+                Icon(Icons.Default.KeyboardArrowDown, contentDescription = stringResource(R.string.operit_ui_collapse))
             }
             // 跳过加载文本 - 放在右上角
             Text(

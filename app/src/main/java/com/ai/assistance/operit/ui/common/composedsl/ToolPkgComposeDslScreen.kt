@@ -1525,7 +1525,7 @@ fun ToolPkgComposeDslToolScreen(
                                 }
                             }
                         ) {
-                            Text("Retry")
+                            Text(stringResource(R.string.operit_ui_retry))
                         }
                     }
                 }
@@ -2126,7 +2126,7 @@ internal fun renderComposeDslNode(
             return@CompositionLocalProvider
         }
         Text(
-            text = "Unsupported node: ${node.type}",
+            text = stringResource(R.string.operit_ui_unsupported, node.type),
             style = MaterialTheme.typography.bodySmall
         )
     }

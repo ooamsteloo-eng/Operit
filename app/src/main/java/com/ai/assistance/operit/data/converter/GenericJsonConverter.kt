@@ -63,7 +63,7 @@ class GenericJsonConverter : ChatFormatConverter {
                 if (messages.isNotEmpty()) {
                     listOf(ChatHistory(
                         id = UUID.randomUUID().toString(),
-                        title = "Imported Conversation",
+                        title = OperitApplication.instance.getString(R.string.operit_ui_imported),
                         messages = messages,
                         createdAt = LocalDateTime.now(),
                         updatedAt = LocalDateTime.now(),
@@ -146,7 +146,7 @@ class GenericJsonConverter : ChatFormatConverter {
             }
             
             // 提取其他字段
-            val title = obj["title"]?.jsonPrimitive?.contentOrNull ?: "Imported Conversation"
+            val title = obj["title"]?.jsonPrimitive?.contentOrNull ?: OperitApplication.instance.getString(R.string.operit_ui_imported)
             val id = obj["id"]?.jsonPrimitive?.contentOrNull ?: UUID.randomUUID().toString()
             
             return ChatHistory(

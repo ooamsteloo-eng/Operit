@@ -86,7 +86,7 @@ fun DocumentViewDialog(
                             onPerformSearch()
                             keyboardController?.hide()
                         }) {
-                            Icon(Icons.Default.Search, contentDescription = "Search")
+                            Icon(Icons.Default.Search, contentDescription = stringResource(R.string.operit_ui_search))
                         }
                     },
                     keyboardOptions = KeyboardOptions.Default.copy(

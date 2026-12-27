@@ -201,7 +201,7 @@ private fun ControlPanel(
             }
             Spacer(modifier = Modifier.width(16.dp))
             Button(onClick = onReset) {
-                Icon(Icons.Default.Refresh, contentDescription = "Reset")
+                Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.operit_ui_reset))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(stringResource(R.string.stream_markdown_reset))
             }

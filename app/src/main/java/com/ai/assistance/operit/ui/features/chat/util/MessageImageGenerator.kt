@@ -1,5 +1,6 @@
 package com.ai.assistance.operit.ui.features.chat.util
 
+import androidx.compose.ui.res.stringResource
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -223,7 +224,7 @@ object MessageImageGenerator {
                                                     // Logo
                                                     Image(
                                                         painter = painterResource(id = com.ai.assistance.operit.R.drawable.ic_launcher_simple_foreground),
-                                                        contentDescription = "Operit Logo",
+                                                        contentDescription = stringResource(R.string.operit_ui_logo),
                                                         modifier = Modifier.size(48.dp)
                                                     )
                                                     Spacer(modifier = Modifier.width(2.dp))

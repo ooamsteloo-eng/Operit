@@ -3,6 +3,8 @@ package com.ai.assistance.operit.ui.features.chat.components
 // import androidx.compose.animation.AnimatedVisibility
 // import androidx.compose.animation.fadeIn
 // import androidx.compose.animation.fadeOut
+import com.ai.assistance.operit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -37,7 +39,7 @@ fun ReferencesDisplay(
                 .padding(horizontal = 16.dp, vertical = 8.dp)
         ) {
             Text(
-                text = "References:",
+                text = stringResource(R.string.operit_ui_references),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(bottom = 8.dp)
@@ -76,7 +78,7 @@ private fun ReferenceChip(
         icon = {
             Icon(
                 imageVector = Icons.Default.Link,
-                contentDescription = "Link",
+                contentDescription = stringResource(R.string.operit_ui_link),
                 modifier = Modifier.size(18.dp)
             )
         },

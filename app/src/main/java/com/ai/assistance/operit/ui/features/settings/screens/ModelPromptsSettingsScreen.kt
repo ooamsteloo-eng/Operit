@@ -2260,7 +2260,7 @@ fun CharacterCardItem(
                     SettingsListAvatar(
                         avatarUri = avatarUri,
                         fallbackIcon = Icons.Default.AccountCircle,
-                        contentDescription = "Character Avatar"
+                        contentDescription = stringResource(R.string.operit_ui_character_avatar)
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Column(modifier = Modifier.weight(1f)) {
@@ -2716,7 +2716,7 @@ private fun GroupCardItem(
                     SettingsListAvatar(
                         avatarUri = groupAvatarUri,
                         fallbackIcon = Icons.Default.Group,
-                        contentDescription = "Group Avatar"
+                        contentDescription = stringResource(R.string.operit_ui_group)
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Column(modifier = Modifier.weight(1f)) {

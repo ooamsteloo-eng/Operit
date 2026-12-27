@@ -174,14 +174,14 @@ fun ChatHeader(
                                 if (activeCharacterAvatarUri != null) {
                                     Image(
                                         painter = rememberAsyncImagePainter(model = Uri.parse(activeCharacterAvatarUri)),
-                                        contentDescription = "Character Avatar",
+                                        contentDescription = stringResource(R.string.operit_ui_character_avatar),
                                         modifier = Modifier.fillMaxSize(),
                                         contentScale = ContentScale.Crop
                                     )
                                 } else {
                                     Icon(
                                         Icons.Rounded.Person,
-                                        contentDescription = "Character Avatar",
+                                        contentDescription = stringResource(R.string.operit_ui_character_avatar),
                                         modifier = Modifier.padding(4.dp)
                                     )
                                 }

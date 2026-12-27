@@ -584,7 +584,7 @@ fun PackageManagerScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Store,
-                            contentDescription = "Artifact Market"
+                            contentDescription = stringResource(R.string.operit_ui_market)
                         )
                     }
 

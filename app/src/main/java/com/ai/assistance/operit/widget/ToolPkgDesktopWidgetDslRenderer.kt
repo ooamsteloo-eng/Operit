@@ -1,5 +1,6 @@
 package com.ai.assistance.operit.widget
 
+import com.ai.assistance.operit.R
 import android.content.Context
 import android.graphics.Color as AndroidColor
 import androidx.compose.runtime.Composable
@@ -238,7 +239,7 @@ private fun renderToolPkgDesktopWidgetDslNode(
         }
         "circularprogressindicator" -> {
             Text(
-                text = "Loading",
+                text = androidx.glance.LocalContext.current.getString(R.string.operit_ui_loading),
                 modifier = widgetModifierFromNode(node, routeClickAction, defaultClickable),
                 style =
                     TextStyle(

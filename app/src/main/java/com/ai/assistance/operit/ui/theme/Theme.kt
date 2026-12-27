@@ -1,5 +1,6 @@
 package com.ai.assistance.operit.ui.theme
 
+import androidx.compose.ui.res.stringResource
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.net.Uri
@@ -402,7 +403,7 @@ fun OperitTheme(content: @Composable () -> Unit) {
 
                         Image(
                             painter = painter,
-                            contentDescription = "Background Image",
+                            contentDescription = stringResource(R.string.operit_ui_background),
                             modifier =
                                 Modifier.fillMaxSize()
                                     .alpha(backgroundImageOpacity)

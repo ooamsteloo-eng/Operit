@@ -316,7 +316,7 @@ internal fun TokenStatsOverviewCard(
                         modifier = Modifier.alignByBaseline(),
                     )
                     Text(
-                        text = " Token",
+                        text = stringResource(R.string.operit_ui_token),
                         style = MaterialTheme.typography.bodyMedium,
                         color = colors.cardSupportingContent,
                         modifier = Modifier

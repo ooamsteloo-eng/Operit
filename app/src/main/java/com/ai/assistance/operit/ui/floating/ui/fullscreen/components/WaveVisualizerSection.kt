@@ -1,5 +1,7 @@
 package com.ai.assistance.operit.ui.floating.ui.fullscreen.components
 
+import com.ai.assistance.operit.R
+import androidx.compose.ui.res.stringResource
 import android.net.Uri
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -131,14 +133,14 @@ fun WaveVisualizerSection(
             } else if (aiAvatarUri != null) {
                 Image(
                     painter = rememberAsyncImagePainter(model = Uri.parse(aiAvatarUri)),
-                    contentDescription = "AI Avatar",
+                    contentDescription = stringResource(R.string.operit_ui_ai_avatar),
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
                 )
             } else {
                 Icon(
                     imageVector = Icons.Default.Assistant,
-                    contentDescription = "AI Avatar",
+                    contentDescription = stringResource(R.string.operit_ui_ai_avatar),
                     modifier = Modifier
                         .fillMaxSize()
                         .background(MaterialTheme.colorScheme.secondaryContainer)

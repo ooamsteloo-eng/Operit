@@ -50,7 +50,7 @@ class MarkdownConverter(private val context: Context) : ChatFormatConverter {
         val lines = content.lines()
         val messages = mutableListOf<ChatMessage>()
         
-        var title = "Imported from Markdown"
+        var title = context.getString(R.string.operit_ui_from_markdown)
         var createdAt = LocalDateTime.now()
         var currentRole: String? = null
         var currentContent = StringBuilder()

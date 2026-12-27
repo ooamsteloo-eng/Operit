@@ -251,7 +251,7 @@ private fun TagsEditor(
                             onClick = { onTagsChanged(tags - tag) },
                             modifier = Modifier.size(18.dp)
                         ) {
-                            Icon(Icons.Default.Cancel, contentDescription = "Remove tag")
+                            Icon(Icons.Default.Cancel, contentDescription = stringResource(R.string.operit_ui_remove_tag))
                         }
                     }
                 )
@@ -279,7 +279,7 @@ private fun TagsEditor(
                         newTagText = ""
                     }
                 }) {
-                    Icon(Icons.Default.Add, contentDescription = "Add tag")
+                    Icon(Icons.Default.Add, contentDescription = stringResource(R.string.operit_ui_add_tag))
                 }
             }
         )

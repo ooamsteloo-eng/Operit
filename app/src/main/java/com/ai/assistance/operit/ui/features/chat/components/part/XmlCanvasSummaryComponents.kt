@@ -1,5 +1,7 @@
 package com.ai.assistance.operit.ui.features.chat.components.part
 
+import com.ai.assistance.operit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.indication
@@ -179,6 +181,7 @@ internal fun CanvasToolResultRow(
     onCopyClick: (() -> Unit)? = null,
 ) {
     val density = LocalDensity.current
+    val copyDescription = stringResource(R.string.operit_ui_copy, semanticDescription)
     val textMeasurer = rememberTextMeasurer()
     val arrowPainter = rememberVectorPainter(Icons.Default.SubdirectoryArrowRight)
     val statusPainter =
@@ -323,7 +326,7 @@ internal fun CanvasToolResultRow(
                             .width(with(density) { trailingSlotPx.toDp() })
                             .fillMaxHeight()
                             .semantics {
-                                contentDescription = "$semanticDescription, copy"
+                                contentDescription = copyDescription
                                 role = Role.Button
                             }
                             .indication(copyInteractionSource, ripple(bounded = false))

@@ -91,7 +91,7 @@ fun MCPServerDetailsHeader(
                 if (imageBitmap != null) {
                     Image(
                         bitmap = imageBitmap!!.asImageBitmap(),
-                        contentDescription = "${server.name} logo",
+                        contentDescription = stringResource(R.string.operit_ui_server_logo, server.name),
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.size(28.dp).padding(4.dp)
                     )
@@ -135,7 +135,7 @@ fun MCPServerDetailsHeader(
                         ) {
                             if (server.author.isNotBlank() && server.author != "Unknown") {
                                 Text(
-                                    text = "by ${server.author}",
+                                    text = stringResource(R.string.operit_ui_author, server.author),
                                     style = MaterialTheme.typography.labelSmall, // 更小的文本
                                     color = MaterialTheme.colorScheme.primary,
                                     maxLines = 1,

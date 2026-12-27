@@ -373,7 +373,7 @@ fun BubbleUserMessageComposable(
                         if (!avatarUri.isNullOrEmpty()) {
                             Image(
                                 painter = rememberAsyncImagePainter(model = Uri.parse(avatarUri)),
-                                contentDescription = "User Avatar",
+                                contentDescription = stringResource(R.string.operit_ui_user_avatar),
                                 modifier = Modifier
                                     .size(32.dp)
                                     .clip(avatarShape),
@@ -382,7 +382,7 @@ fun BubbleUserMessageComposable(
                         } else {
                             Icon(
                                 imageVector = if (isProxySender) Icons.Default.Assistant else Icons.Default.Person,
-                                contentDescription = "User Avatar",
+                                contentDescription = stringResource(R.string.operit_ui_user_avatar),
                                 modifier = Modifier
                                     .size(32.dp)
                                     .clip(avatarShape),
@@ -654,7 +654,7 @@ fun BubbleUserMessageComposable(
                 if (!avatarUri.isNullOrEmpty()) {
                     Image(
                         painter = rememberAsyncImagePainter(model = Uri.parse(avatarUri)),
-                        contentDescription = "User Avatar",
+                        contentDescription = stringResource(R.string.operit_ui_user_avatar),
                         modifier = Modifier
                             .size(32.dp)
                             .clip(avatarShape),
@@ -663,7 +663,7 @@ fun BubbleUserMessageComposable(
                 } else {
                     Icon(
                         imageVector = if (isProxySender) Icons.Default.Assistant else Icons.Default.Person,
-                        contentDescription = "User Avatar",
+                        contentDescription = stringResource(R.string.operit_ui_user_avatar),
                         modifier = Modifier
                             .size(32.dp)
                             .clip(avatarShape),

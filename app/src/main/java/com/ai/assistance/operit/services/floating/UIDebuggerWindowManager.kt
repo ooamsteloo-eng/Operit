@@ -1,5 +1,7 @@
 package com.ai.assistance.operit.services.floating
 
+import com.ai.assistance.operit.R
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.graphics.PixelFormat
 import android.os.Build
@@ -189,7 +191,7 @@ fun DraggableFloatingBall(
     ) {
         Icon(
             imageVector = Icons.Default.Build,
-            contentDescription = "UI Debugger",
+            contentDescription = stringResource(R.string.operit_ui_debugger),
             tint = Color.White
         )
     }

@@ -292,7 +292,7 @@ fun UnifiedMarketDetailEntryScreen(
             } else {
                 null
             },
-        sections = entry.detailSections(),
+        sections = entry.detailSections(androidx.compose.ui.platform.LocalContext.current),
         overviewExtraContent = {
             val mainPublisherId = entry.publisher?.id ?: entry.publisherId
             val entryContributors = entry.contributors.filter { it.id != mainPublisherId && it.id.isNotBlank() }
@@ -699,13 +699,13 @@ private fun MarketLocalInstallState?.shouldShowSwitchAction(): Boolean {
     }
 }
 
-private fun MarketV2Entry.detailSections(): List<UnifiedMarketDetailSection> {
+private fun MarketV2Entry.detailSections(context: android.content.Context): List<UnifiedMarketDetailSection> {
     return buildList {
         val about = detail.ifBlank { description }
         if (about.isNotBlank()) {
             add(
                 UnifiedMarketDetailSection(
-                    title = "About",
+                    title = context.getString(R.string.operit_ui_about),
                     body = about,
                     icon = Icons.Default.Info,
                     showTitle = false
@@ -715,7 +715,7 @@ private fun MarketV2Entry.detailSections(): List<UnifiedMarketDetailSection> {
         latestVersion?.installConfig?.takeIf { it.isNotBlank() }?.let { config ->
             add(
                 UnifiedMarketDetailSection(
-                    title = "Install Config",
+                    title = context.getString(R.string.operit_ui_install),
                     body = config,
                     icon = Icons.Default.Code,
                     isCodeBlock = true

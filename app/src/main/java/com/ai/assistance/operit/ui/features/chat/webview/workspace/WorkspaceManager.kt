@@ -604,7 +604,7 @@ fun WorkspaceManager(
                         ) {
                             Icon(
                                 Icons.Default.Save,
-                                contentDescription = "Save File"
+                                contentDescription = stringResource(R.string.operit_ui_save)
                             )
                         }
                     }
@@ -618,7 +618,7 @@ fun WorkspaceManager(
                         ) {
                             Icon(
                                     if (isPreview) Icons.Default.Edit else Icons.Default.Visibility,
-                                    contentDescription = "Toggle Preview"
+                                    contentDescription = stringResource(R.string.operit_ui_preview)
                             )
                         }
                     } else if (isBrowserPreviewVisible || isCommandPreviewVisible) {

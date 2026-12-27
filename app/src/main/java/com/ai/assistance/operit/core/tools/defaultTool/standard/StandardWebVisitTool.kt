@@ -456,7 +456,7 @@ class StandardWebVisitTool(private val context: Context) : ToolExecutor {
             AppLogger.e(TAG, "Error parsing extracted web content", e)
             // Fallback for old format or error
             persistVisitContentIfNeeded(
-                    VisitWebResultData(url = url, title = "Error", content = extractedJson)
+                    VisitWebResultData(url = url, title = context.getString(R.string.operit_ui_error), content = extractedJson)
             )
         }
     }

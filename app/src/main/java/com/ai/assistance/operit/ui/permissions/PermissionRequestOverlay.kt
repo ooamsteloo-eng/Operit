@@ -136,7 +136,7 @@ private fun PermissionRequestContent(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Shield,
-                                contentDescription = "Permission Icon",
+                                contentDescription = stringResource(R.string.operit_ui_permission),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(36.dp)
                             )

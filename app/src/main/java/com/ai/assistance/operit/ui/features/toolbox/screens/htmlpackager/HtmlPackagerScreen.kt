@@ -85,7 +85,7 @@ fun HtmlPackagerScreen(onGoBack: () -> Unit) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Folder, contentDescription = "Step 1", modifier = Modifier.size(32.dp))
+                        Icon(Icons.Default.Folder, contentDescription = stringResource(R.string.operit_ui_first), modifier = Modifier.size(32.dp))
                         Spacer(modifier = Modifier.width(16.dp))
                         Text(stringResource(R.string.htmlpackager_step1_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }
@@ -106,7 +106,7 @@ fun HtmlPackagerScreen(onGoBack: () -> Unit) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Html, contentDescription = "Step 2", modifier = Modifier.size(32.dp))
+                        Icon(Icons.Default.Html, contentDescription = stringResource(R.string.operit_ui_second), modifier = Modifier.size(32.dp))
                         Spacer(modifier = Modifier.width(16.dp))
                         Text(stringResource(R.string.htmlpackager_step2_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }
@@ -151,7 +151,7 @@ fun HtmlPackagerScreen(onGoBack: () -> Unit) {
                 enabled = selectedIndexFile != null,
                 modifier = Modifier.fillMaxWidth().height(56.dp)
             ) {
-                Icon(Icons.Default.Build, contentDescription = "Package", modifier = Modifier.padding(end = 8.dp))
+                Icon(Icons.Default.Build, contentDescription = stringResource(R.string.operit_ui_package), modifier = Modifier.padding(end = 8.dp))
                 Text(stringResource(R.string.htmlpackager_generate_package), style = MaterialTheme.typography.titleMedium)
             }
         }

@@ -1,5 +1,6 @@
 package com.ai.assistance.operit.ui.features.chat.components
 
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -270,7 +271,7 @@ fun AndroidExportDialog(
                         value = appName,
                         onValueChange = { appName = it },
                         label = { Text(context.getString(R.string.app_name_label)) },
-                        placeholder = { Text("Web Project") },
+                        placeholder = { Text(stringResource(R.string.operit_ui_project)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true
                 )
@@ -470,7 +471,7 @@ fun WindowsExportDialog(
                         value = appName,
                         onValueChange = { appName = it },
                         label = { Text(context.getString(R.string.app_name)) },
-                        placeholder = { Text("Web Project") },
+                        placeholder = { Text(stringResource(R.string.operit_ui_project)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true
                 )
