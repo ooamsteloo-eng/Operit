@@ -30,7 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,14 +61,10 @@ fun LanguageSettingsScreen(
     onBackPressed: () -> Unit
 ) {
     val context = LocalContext.current
-    var currentLanguage by remember { mutableStateOf(LocaleUtils.getCurrentLanguage(context)) }
+    val currentLanguage by preferencesManager.appLanguage.collectAsState(initial = LocaleUtils.LanguageCodes.AUTO)
     val supportedLanguages = remember { LocaleUtils.getSupportedLanguages() }
     var isChangingLanguage by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-
-    LaunchedEffect(key1 = true) {
-        currentLanguage = LocaleUtils.getCurrentLanguage(context)
-    }
 
     CustomScaffold() { paddingValues ->
         Column(
@@ -192,7 +188,7 @@ fun LanguageItem(
                 style = MaterialTheme.typography.bodyLarge
             )
             Text(
-                text = if (russian && automatic) uiLocale.getDisplayName(uiLocale) else language.nativeName,
+                text = if (russian && automatic) LocaleUtils.getCurrentSystemLocale(LocalContext.current).getDisplayName(uiLocale) else language.nativeName,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

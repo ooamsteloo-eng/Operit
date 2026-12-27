@@ -191,7 +191,7 @@ object LocaleUtils {
         // 根据Android版本应用语言设置
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             // Android 13+ 使用AppCompatDelegate API
-            val localeList = createCompatLocaleList(localeToSet)
+            val localeList = applicationLocaleOverride(languageCode, localeToSet)
             AppCompatDelegate.setApplicationLocales(localeList)
         } else {
             // 较旧版本Android使用资源配置
@@ -231,12 +231,26 @@ object LocaleUtils {
         }
     }
 
-    private fun getCurrentSystemLocale(context: Context): Locale {
+    // An explicit language and an automatically resolved language can be the same.
+    // Keep the preference separate so switching back to the system clears the override.
+    fun applicationLocaleOverride(languageCode: String, resolved: Locale): LocaleListCompat =
+            if (languageCode.isBlank() || languageCode == LanguageCodes.AUTO) {
+                LocaleListCompat.getEmptyLocaleList()
+            } else {
+                createCompatLocaleList(resolved)
+            }
+
+    fun getCurrentSystemLocale(context: Context): Locale {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.getSystemService(android.app.LocaleManager::class.java)
+                ?.systemLocales?.get(0)?.let { return it }
+        }
+        val configuration = android.content.res.Resources.getSystem().configuration
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            context.resources.configuration.locales.get(0)
+            configuration.locales[0]
         } else {
             @Suppress("DEPRECATION")
-            context.resources.configuration.locale
+            configuration.locale
         }
     }
 

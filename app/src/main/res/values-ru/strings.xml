@@ -520,7 +520,7 @@
     <string name="plugin_checking_env">Проверка окружения…</string>
     <string name="plugin_starting_plugins">Подготовка к запуску плагинов…</string>
     <string name="plugin_starting_number">Запуск плагина (%1$d из %2$d)%3$s…</string>
-    <string name="plugin_disabled_suffix"> (плагин отключён)</string>
+    <string name="plugin_disabled_suffix">" (плагин отключён)"</string>
     <string name="plugin_termux_not_running">Не удалось запустить плагины. Служба терминала не работает.</string>
     <string name="plugin_termux_not_authorized">Перед использованием плагинов запустите службу терминала.</string>
     <string name="plugin_nodejs_missing">Установите pnpm в терминале. Для этого потребуется Node.js.</string>
@@ -712,7 +712,7 @@
     <string name="shizuku_wizard_method1_title">Способ 1. Запуск из приложения (рекомендуется)</string>
     <string name="shizuku_wizard_method1_steps">1. Нажмите «Открыть Shizuku».\n2. В Shizuku выберите запуск через беспроводную отладку.\n3. Следуйте подсказкам, чтобы включить режим разработчика и беспроводную отладку.\n4. Разрешите Shizuku использовать беспроводную отладку.</string>
     <string name="shizuku_wizard_method2_title">Способ 2. Запуск через USB</string>
-    <string name="shizuku_wizard_method2_steps">1. Установите инструменты ADB на компьютере.\n2. Подключите телефон к компьютеру по USB.\n3. Выполните в командной строке компьютера следующую команду.\n   adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/files/start.sh</string>
+    <string name="shizuku_wizard_method2_steps">"1. Установите инструменты ADB на компьютере.\n2. Подключите телефон к компьютеру по USB.\n3. Выполните в командной строке компьютера следующую команду.\n   adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/files/start.sh"</string>
     <string name="permission_level">Уровень доступа</string>
     <string name="basic_permissions">Основные разрешения</string>
     <string name="status_granted">Разрешено</string>
@@ -4490,7 +4490,7 @@
     <string name="dont_save">Не сохранять</string>
     <string name="chat_message_token_speed_compact">%1$s токенов/с</string>
     <string name="apply_group">Применить группу</string>
-    <string name="toolreg_env_info"> (окружение — %1$s)</string>
+    <string name="toolreg_env_info">" (окружение — %1$s)"</string>
     <string name="memory_to">Куда</string>
     <string name="memory_folder_path_example">Например, Работа/ПроектА</string>
     <string name="skill_publish_body_table_header">| Параметр | Значение |</string>
@@ -5084,9 +5084,9 @@
     <string name="anr_report_max_block">Максимальное время блокировки — %1$d мс\n\n</string>
     <string name="anr_android_version">Версия Android — %1$d\n</string>
     <string name="anr_device">Устройство — %1$s %2$s\n</string>
-    <string name="anr_max_memory">  Максимальный объём памяти — %1$d МБ\n</string>
-    <string name="anr_allocated_memory">  Выделено памяти — %1$d МБ\n</string>
-    <string name="anr_free_memory">  Свободно памяти — %1$d МБ\n\n</string>
+    <string name="anr_max_memory">"  Максимальный объём памяти — %1$d МБ\n"</string>
+    <string name="anr_allocated_memory">"  Выделено памяти — %1$d МБ\n"</string>
+    <string name="anr_free_memory">"  Свободно памяти — %1$d МБ\n\n"</string>
     <string name="profile_gender_value">Пол — %1$s</string>
     <string name="profile_birth_date">Дата рождения — %1$s</string>
     <string name="profile_age">Возраст — %1$d</string>
@@ -5445,7 +5445,7 @@
     <string name="toolbox_permissions_loading_apps">Загрузка списка приложений…</string>
     <string name="toolbox_permissions_try_system_apps">Чтобы увидеть больше, отметьте «Системные приложения»</string>
     <string name="toolbox_permissions_loading_info">Загрузка сведений о разрешениях…</string>
-    <string name="toolbox_permissions_count_suffix"> разреш.</string>
+    <string name="toolbox_permissions_count_suffix">" разреш."</string>
     <string name="stream_markdown_demo_title">Демонстрация потокового отображения Markdown</string>
     <string name="file_manager_hide_dot_files">Скрыть файлы с точкой в начале имени</string>
     <string name="file_manager_show_dot_files">Показать файлы с точкой в начале имени</string>
@@ -5586,9 +5586,9 @@
     <string name="chat_pasted_text_attached">Вставленный текст добавлен как вложение: %1$s</string>
     <string name="chat_ai_service_not_initialized">Сервис ИИ не инициализирован</string>
     <string name="workspace_structure_changes">Изменения структуры рабочей области:\n</string>
-    <string name="workspace_added_files">  Добавлено:\n</string>
-    <string name="workspace_modified_files">  Изменено:\n</string>
-    <string name="workspace_deleted_files">  Удалено:\n</string>
+    <string name="workspace_added_files">"  Добавлено:\n"</string>
+    <string name="workspace_modified_files">"  Изменено:\n"</string>
+    <string name="workspace_deleted_files">"  Удалено:\n"</string>
     <string name="workspace_current_structure">\nПолная структура на данный момент:\n</string>
     <string name="workspace_close_preview">Закрыть предпросмотр</string>
     <string name="workspace_cmd_python_run">Запустить main.py</string>
@@ -5691,8 +5691,8 @@
     <string name="enable_deepseek_reasoning">Включить режим рассуждения DeepSeek</string>
     <string name="api_settings_saved">Настройки API сохранены</string>
     <string name="save_api_settings">Сохранить настройки API</string>
-    <string name="models_displayed_filtered"> (с фильтром)</string>
-    <string name="models_selected_suffix"> выбрано</string>
+    <string name="models_displayed_filtered">" (с фильтром)"</string>
+    <string name="models_selected_suffix">" выбрано"</string>
     <string name="provider_openai_responses_generic">OpenAI Responses (универсальный)</string>
     <string name="provider_anthropic">Anthropic (семейство Claude)</string>
     <string name="provider_anthropic_generic">Anthropic (универсальный)</string>
@@ -5748,7 +5748,7 @@
     <string name="character_card_edit_other_content_chat">Изменить прочий текст (чат)</string>
     <string name="character_card_edit_other_content_voice">Изменить прочий текст (голос)</string>
     <string name="character_card_edit_custom_prompt">Изменить свою инструкцию</string>
-    <string name="card_copy_suffix"> (копия)</string>
+    <string name="card_copy_suffix">" (копия)"</string>
     <string name="color_qr_code">QR-код цветовой схемы</string>
     <string name="saved_to">Сохранено в:</string>
     <string name="import_color_qr">Импортировать QR-код цветовой схемы</string>
@@ -5907,7 +5907,7 @@
     <string name="image_expired">Изображение (срок действия истёк)</string>
     <string name="attributes_optional">Атрибуты (необязательно)</string>
     <string name="tag_example">Например, code, image, bold</string>
-    <string name="attributes_example">Например, id="example" class="test"</string>
+    <string name="attributes_example">Например, id=\"example\" class=\"test\"</string>
     <string name="create_new_xml_tag">Создать XML-тег</string>
     <string name="modify_xml_tag_content">Изменить содержимое XML-тега</string>
     <string name="link_preview">Предпросмотр ссылки</string>
@@ -6016,7 +6016,7 @@
     <string name="memory_embedding_cloud_api_key">Ключ API эмбеддингов</string>
     <string name="memory_embedding_dimension_memory_summary">Векторы памяти: всего %1$d, отсутствует %2$d</string>
     <string name="memory_embedding_error_parse_failed">Не удалось разобрать ответ сервиса эмбеддингов: %1$s</string>
-    <string name="gemini_request_body_json">Тело запроса в JSON: </string>
+    <string name="gemini_request_body_json">"Тело запроса в JSON: "</string>
     <string name="common_preview_html">Предпросмотр HTML</string>
     <string name="common_fullscreen_preview">Полноэкранный предпросмотр</string>
     <string name="common_disable_autowrap">Отключить перенос строк</string>
@@ -6126,7 +6126,7 @@
     <string name="file_type_ppt">Презентация PowerPoint</string>
     <string name="skillmarket_invalid_repo_url">Неверный адрес репозитория</string>
     <string name="charactercard_invalid_png">Некорректный файл PNG</string>
-    <string name="mcp_deployment_output_prefix">Вывод: </string>
+    <string name="mcp_deployment_output_prefix">"Вывод: "</string>
     <string name="mcp_deployment_saving_config">Сохранение конфигурации MCP…</string>
     <string name="mcp_deployment_save_config_failed">Не удалось сохранить конфигурацию MCP</string>
     <string name="mcp_deployment_executing_command">Выполнение команды (%1$d/%2$d): %3$s</string>
@@ -6170,7 +6170,7 @@
     <string name="ai_message_attachment_omitted">[Вложение пропущено]</string>
     <string name="ai_message_reply_omitted">[Ссылка на исходное сообщение пропущена]</string>
     <string name="ai_message_tool_result_omitted_short">[Результат инструмента пропущен]</string>
-    <string name="ai_message_result_prefix">[Результат: </string>
+    <string name="ai_message_result_prefix">"[Результат: "</string>
     <string name="ai_message_use_package_empty">use_package вернул пустой результат.</string>
     <string name="mnn_session_not_initialized">Ошибка: сеанс языковой модели не инициализирован</string>
     <string name="mnn_reasoning_error">\n\n[Ошибка в ходе рассуждения]</string>
@@ -6289,15 +6289,15 @@
     <string name="avatar_custom_type_invalid_key">Ключ может содержать только строчные буквы, цифры, _ и -. Он не должен совпадать со встроенными ключами.</string>
     <string name="avatar_supported_formats_desc">- DragonBones: скелет .json + *_tex.json + *_tex.png\n- WebP: один или несколько файлов .webp\n- MP4: один или несколько файлов .mp4\n- MMD: модель .pmx или .pmd и при необходимости движения .vmd\n- glTF: .glb или .gltf (включая файлы .bin и текстуры, на которые ссылается модель)\n- FBX: .fbx (при прямой загрузке все ресурсы должны быть встроены)</string>
     <string name="avatar_import_methods_desc">- Выбор отдельного файла: .glb / .gltf / .mp4 / .fbx\n- Импорт ZIP: DragonBones, WebP, MP4, MMD, многофайловые модели glTF и модели FBX с внешними текстурами или ресурсами</string>
-    <string name="import_structure_guide_content">Здесь показана структура пакета для импорта (содержимое ZIP-архива или выбранный файл). Во внутреннем хранилище приложения файлы могут располагаться иначе.\n\nDragonBones (.zip)\n  my_dragonbones.zip\n    any_folder_name/\n      hero_ske.json\n      hero_tex.json\n      hero_tex.png\n  У файлов ske/tex в форматах JSON и PNG должно быть одинаковое начало имени.\n\nWebP (.zip)\n  my_webp.zip\n    any_folder_name/\n      idle.webp\n      talking.webp\n      happy.webp\n  Нужен хотя бы один файл .webp.\n\nMP4\n  Способ А (отдельный файл):\n    avatar.mp4\n  Способ Б (архив .zip):\n    my_mp4.zip\n      any_folder_name/\n        idle.mp4\n        talking.mp4\n        happy.mp4\n  Нужен хотя бы один файл .mp4.\n\nMMD (.zip)\n  my_mmd.zip\n    any_folder_name/\n      character.pmx (или .pmd)\n      motions/idle.vmd (необязательно)\n      textures/...\n  Сохраните относительные пути, указанные в PMX/PMD.\n\nglTF\n  Способ А (отдельный файл):\n    avatar.glb\n  Способ Б (архив .zip для glTF из нескольких файлов):\n    my_gltf.zip\n      any_folder_name/\n        avatar.gltf\n        avatar.bin\n        textures/...\n  Сохраните относительные пути, указанные в .gltf.\n\nFBX\n  Способ А (отдельный файл со всеми ресурсами внутри):\n    avatar.fbx\n  Способ Б (архив .zip для внешних текстур и ресурсов):\n    my_fbx.zip\n      any_folder_name/\n        avatar.fbx\n        textures/...\n  Отдельно можно загрузить только файл .fbx со встроенными ресурсами. Если модель использует внешние текстуры или другие файлы, упакуйте всё в ZIP, сохранив относительные пути.</string>
+    <string name="import_structure_guide_content">"Здесь показана структура пакета для импорта (содержимое ZIP-архива или выбранный файл). Во внутреннем хранилище приложения файлы могут располагаться иначе.\n\nDragonBones (.zip)\n  my_dragonbones.zip\n    any_folder_name/\n      hero_ske.json\n      hero_tex.json\n      hero_tex.png\n  У файлов ske/tex в форматах JSON и PNG должно быть одинаковое начало имени.\n\nWebP (.zip)\n  my_webp.zip\n    any_folder_name/\n      idle.webp\n      talking.webp\n      happy.webp\n  Нужен хотя бы один файл .webp.\n\nMP4\n  Способ А (отдельный файл):\n    avatar.mp4\n  Способ Б (архив .zip):\n    my_mp4.zip\n      any_folder_name/\n        idle.mp4\n        talking.mp4\n        happy.mp4\n  Нужен хотя бы один файл .mp4.\n\nMMD (.zip)\n  my_mmd.zip\n    any_folder_name/\n      character.pmx (или .pmd)\n      motions/idle.vmd (необязательно)\n      textures/...\n  Сохраните относительные пути, указанные в PMX/PMD.\n\nglTF\n  Способ А (отдельный файл):\n    avatar.glb\n  Способ Б (архив .zip для glTF из нескольких файлов):\n    my_gltf.zip\n      any_folder_name/\n        avatar.gltf\n        avatar.bin\n        textures/...\n  Сохраните относительные пути, указанные в .gltf.\n\nFBX\n  Способ А (отдельный файл со всеми ресурсами внутри):\n    avatar.fbx\n  Способ Б (архив .zip для внешних текстур и ресурсов):\n    my_fbx.zip\n      any_folder_name/\n        avatar.fbx\n        textures/...\n  Отдельно можно загрузить только файл .fbx со встроенными ресурсами. Если модель использует внешние текстуры или другие файлы, упакуйте всё в ZIP, сохранив относительные пути."</string>
     <string name="about_avatar_formats">Приложение поддерживает несколько форматов аватаров, включая DragonBones. Ниже описано, как создать и импортировать модель.</string>
     <string name="dragon_bones_renamed">DragonBones теперь называется LoongBones. Также появился новый онлайн-редактор.\nВ LoongBones доступны профессиональные инструменты анимации, включая обратную кинематику (IK), деформацию сетки и привязку к костям.</string>
-    <string name="making_models_desc">    · Рекомендуем новый онлайн-редактор.\n    · Другой вариант — скачать старый офлайн-редактор версии 5.6.3 из стороннего архива.</string>
-    <string name="making_models_desc_general">    · Для создания аватаров можно использовать разные инструменты.\n    · Для DragonBones рекомендуем новый онлайн-редактор. Также подойдёт старый офлайн-редактор версии 5.6.3.</string>
-    <string name="exporting_files_desc">    · В любой версии редактора при экспорте выберите формат JSON и версию 5.5. Среда выполнения 6.0 пока не поддерживается.\n    · Основные файлы экспорта: *_ske.json, *_tex.json, *_tex.png.</string>
-    <string name="exporting_files_desc_general">    · Следуйте инструкциям по экспорту для выбранного формата.\n    · Для DragonBones выберите формат JSON и версию 5.5. Среда выполнения 6.0 пока не поддерживается.\n    · Основные файлы экспорта: *_ske.json, *_tex.json, *_tex.png.</string>
-    <string name="configuring_interaction_desc">    · Для отслеживания движений головы добавьте ограничение IK и назовите целевую кость \"ik_target\".\n    · Создайте анимацию покоя с именем \"idle\". Она будет повторяться автоматически.\n    · Можно добавить другие анимации, например blink, shake_head и wag_tail.\n      Система будет запускать их в случайном порядке, чтобы оживить питомца.</string>
-    <string name="packaging_and_importing_desc">    · Для импорта упакуйте три экспортированных файла в один архив .zip.</string>
+    <string name="making_models_desc">"    · Рекомендуем новый онлайн-редактор.\n    · Другой вариант — скачать старый офлайн-редактор версии 5.6.3 из стороннего архива."</string>
+    <string name="making_models_desc_general">"    · Для создания аватаров можно использовать разные инструменты.\n    · Для DragonBones рекомендуем новый онлайн-редактор. Также подойдёт старый офлайн-редактор версии 5.6.3."</string>
+    <string name="exporting_files_desc">"    · В любой версии редактора при экспорте выберите формат JSON и версию 5.5. Среда выполнения 6.0 пока не поддерживается.\n    · Основные файлы экспорта: *_ske.json, *_tex.json, *_tex.png."</string>
+    <string name="exporting_files_desc_general">"    · Следуйте инструкциям по экспорту для выбранного формата.\n    · Для DragonBones выберите формат JSON и версию 5.5. Среда выполнения 6.0 пока не поддерживается.\n    · Основные файлы экспорта: *_ske.json, *_tex.json, *_tex.png."</string>
+    <string name="configuring_interaction_desc">"    · Для отслеживания движений головы добавьте ограничение IK и назовите целевую кость \"ik_target\".\n    · Создайте анимацию покоя с именем \"idle\". Она будет повторяться автоматически.\n    · Можно добавить другие анимации, например blink, shake_head и wag_tail.\n      Система будет запускать их в случайном порядке, чтобы оживить питомца."</string>
+    <string name="packaging_and_importing_desc">"    · Для импорта упакуйте три экспортированных файла в один архив .zip."</string>
     <string name="voice_wakeup_always_listen_desc">Слушать фразу активации в фоновом режиме (нужен доступ к микрофону)</string>
     <string name="voice_wakeup_regex_desc">Проверять результаты распознавания с помощью регулярного выражения</string>
     <string name="voice_wakeup_personal_no_templates">Нет записанных образцов. Активация по личному образцу недоступна.</string>
@@ -6310,7 +6310,7 @@
     <string name="history_filter_current_card_desc">Показывать только папки и чаты текущей карточки персонажа</string>
     <string name="history_auto_switch_character_desc">При смене чата автоматически выбирать привязанную карточку персонажа</string>
     <string name="history_auto_switch_chat_desc">Открывать последний чат выбранного персонажа или группы. Если чатов нет, создавать новый.</string>
-    <string name="about_developer">Разработчик: &lt;a href="https://github.com/AAswordman"&gt;AAswordman&lt;/a&gt;</string>
+    <string name="about_developer">Разработчик: &lt;a href=\"https://github.com/AAswordman\"&gt;AAswordman&lt;/a&gt;</string>
     <string name="theme_follow_system_desc">Тема приложения будет меняться вместе с системной темой</string>
     <string name="theme_custom_color_desc">Позволяет настроить основные цвета приложения</string>
     <string name="theme_contrast_tip">Совет: выбирайте контрастные сочетания цветов</string>
@@ -6799,7 +6799,7 @@
     <string name="enable_claude_1h_prompt_cache_desc">Для Claude и совместимых поставщиков срок хранения инструкций в кеше составит 1 час</string>
     <string name="enable_tool_call_desc">При отключении инструменты вызываются встроенными средствами приложения. При включении используется специальный интерфейс API для вызова инструментов. Модель должна его поддерживать.</string>
     <string name="enable_deepseek_reasoning_desc">Содержимое тегов &lt;think&gt; будет передаваться моделям DeepSeek в поле reasoning_content. Это позволяет моделям с рассуждением, таким как DeepSeek-R1, вызывать инструменты.</string>
-    <string name="model_name_multiple_hint"> (несколько моделей можно указать через запятую)</string>
+    <string name="model_name_multiple_hint">" (несколько моделей можно указать через запятую)"</string>
     <string name="max_tokens_description">Ограничивает число токенов, которые ИИ может сгенерировать за один раз</string>
     <string name="temperature_description">Определяет случайность ответа. Чем ниже значение, тем предсказуемее результат.</string>
     <string name="top_p_description">Альтернатива температуре. Модель рассматривает наиболее вероятные токены, пока их суммарная вероятность не достигнет Top-P.</string>
@@ -7242,7 +7242,7 @@
     <string name="mcp_regenerate_description_no_tools">Сведений об инструментах этого плагина пока нет. Запустите или подключите его хотя бы один раз и повторите попытку.</string>
     <string name="mcp_regenerate_description_empty">ИИ не удалось создать подходящее описание. Повторите попытку позже.</string>
     <string name="stream_markdown_demo">Хорошо! Если возникнут вопросы или потребуется помощь, обращайтесь в любое время.\n\n\n</string>
-    <string name="deepseek_request_body">Итоговое тело запроса в режиме рассуждения DeepSeek: </string>
+    <string name="deepseek_request_body">"Итоговое тело запроса в режиме рассуждения DeepSeek: "</string>
     <string name="admin_shell_permission">Для системных операций нужны права администратора устройства</string>
     <string name="character_card_model_switch_confirm_message">К этой карточке персонажа уже привязана модель чата. Если продолжить, изменится только привязка модели к карточке. Общие настройки модели чата сохранятся.</string>
     <string name="character_card_memory_switch_confirm_title">Изменить настройки памяти, привязанные к карточке персонажа</string>

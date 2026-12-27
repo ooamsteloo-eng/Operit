@@ -546,7 +546,7 @@ class OperitApplication : Application(), ImageLoaderFactory, WorkConfiguration.P
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 // Android 13+ 使用AppCompatDelegate API
-                val localeList = LocaleUtils.createCompatLocaleList(locale)
+                val localeList = LocaleUtils.applicationLocaleOverride(languageCode, locale)
                 AppCompatDelegate.setApplicationLocales(localeList)
                 AppLogger.d(TAG, "使用AppCompatDelegate设置语言: $languageCode")
             } else {
